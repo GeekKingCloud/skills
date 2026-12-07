@@ -31,7 +31,7 @@ Unless the caller already selected a mode, ask one short outcome-based question 
 - **Quick recall:** a compact briefing with roughly 12–20 core notes, optimized for fast memory reset and editorial triage.
 - **Full recollection:** richer working notes with specific moments, systems, comparisons, tensions, and a useful timestamp index, optimized for preparing to write later.
 
-Do not ask for an abstract numeric verbosity score. If the caller says only “use Recollect,” default to **full recollection** for creator-preview or article preparation and **quick recall** when they explicitly request concise, condensed, direct, brief, or triage-oriented output. State the selected mode in the artifact header.
+Do not ask for an abstract numeric verbosity score. If the caller says only “use Recollect,” default to **full recollection** for creator-preview or article preparation and **quick recall** when they explicitly request concise, condensed, direct, brief, or triage-oriented output.
 
 The depth choice changes only Stage 2. A usable transcript is reusable: switching modes must regenerate notes from the same transcript rather than retranscribing or returning an artifact produced under the previous mode. Give the new artifact a mode-specific filename and provenance line so stale output cannot be mistaken for a rerun.
 
@@ -108,7 +108,7 @@ Check at minimum:
 
 Do not silently normalize an uncertain proper noun from context. Record the machine wording and likely correction. Verify it against audio before using the correction without qualification when audio is available; otherwise retain the uncertainty label. For an unclear spoken score, keep the machine wording, contextual best reading, and confidence/audio-check status. Preserve deliberation such as `high four` becoming `four`; the movement is often more useful than the number alone.
 
-When audio and game sound overlap, lower confidence rather than silently repairing from context. Keep a short uncertainty ledger for passages that could materially change the notes.
+When audio and game sound overlap, lower confidence rather than silently repairing from context and log it in the uncertainty ledger.
 
 **Done when:** material claims can be traced to intelligible transcript evidence, and unresolved uncertainty is visible.
 
@@ -216,7 +216,7 @@ Then run four coverage passes:
 
 Finish with a mode-aware density pass. In quick recall, merge or remove every nonessential detail beyond about 20 substantive bullets. In full recollection, retain secondary details that could genuinely help later writing, while removing repeated evidence and neutral chronology; bullets beyond about 60 should be exceptional. Compress long encounter chronology to the creator's opinion arc—initial read, material correction, residual concern, and end-state judgment—unless individual attempts each changed the conclusion.
 
-Revise the notes, not the transcript. Stop after the audit resolves concrete omissions or distortions; do not keep generating stylistic variants once the selected mode is faithful and useful. Verify that the artifact header names the selected mode and that a mode switch produced a newly generated, mode-specific artifact rather than returning an older file.
+Revise the notes, not the transcript. Stop after the audit resolves concrete omissions or distortions; do not keep generating stylistic variants once the selected mode is faithful and useful.
 
 **Done when:** every substantive note is traceable, the opening-to-closing arc is represented, superseded impressions are labelled, and no section reads like ghostwritten preview prose.
 

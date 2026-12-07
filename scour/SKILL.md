@@ -114,20 +114,7 @@ Do not browse unrelated private history merely because it is accessible. Ask one
 
 ## Output
 
-Return:
-
-1. Best match
-2. Exact session title or name when available and safe to report; otherwise a clearly labeled redacted or inferred name
-3. Exact session id when available
-4. Exact resume handle, derived resume handle, or `Unavailable: <reason>`
-5. Date
-6. Identity-linked evidence
-7. Search coverage by source, observed date bounds, freshness, completeness, and material gaps
-8. Confidence
-9. Alternate candidates with the reason each remains plausible
-10. Search limits or the one clue that would best resolve ambiguity
-
-Use this compact shape:
+Return this compact shape:
 
 ```md
 Best match:
@@ -152,4 +139,4 @@ Do not invent titles, ids, dates, source coverage, or resume commands. If a resu
 
 ## Quality bar
 
-A good result lets the caller resume the right session or choose honestly between candidates. Search newer conversations first and continue backward without rejecting older conversations by age. Separate freshness from completeness, direct evidence from pointers, conversation from injected context, and verified identity from topic similarity. Never collapse multiple plausible sessions into one confident answer or hide an unsearched source behind vague coverage language.
+A good result lets the caller resume the right session or choose honestly between candidates. Separate freshness from completeness, direct evidence from pointers, conversation from injected context, and verified identity from topic similarity. Never collapse multiple plausible sessions into one confident answer or hide an unsearched source behind vague coverage language.

@@ -33,7 +33,6 @@
 
 ## Artifacts
 - `[required path or sanitized locator]` - why it matters
-- `[required command or redacted form]` - result or reason to rerun
 
 ## Risks
 - [Blocker, assumption, or uncertainty]

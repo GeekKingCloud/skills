@@ -7,10 +7,6 @@
 - Time or project scope:
 - Task/session coverage:
 - Agent or tool contexts represented:
-- Available corpus:
-- Sample depth:
-- Evidence fidelity:
-- Overall confidence:
 - Privacy boundary:
 - Details intentionally omitted:
 - Missing evidence:
@@ -19,7 +15,6 @@
 
 - Decision: [Enough for report / Preliminary due to evidence fidelity / Preliminary only / Incomplete run / Not enough evidence]
 - Reason:
-- Generalization boundary:
 - Better inputs needed:
 
 ## Evidence Inventory
