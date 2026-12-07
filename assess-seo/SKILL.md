@@ -26,8 +26,6 @@ When asked to use Assess SEO:
 
 Mention verification limits only where they affect confidence, scoring, or grade caps.
 
-Use `Assessment Coverage` as the first report section after the title, not a terse caveat list: state what was assessed, what was not assessed, what the caller can provide or permit for a deeper/fairer/more accurate assessment, and what that extra evidence would improve. Use `Start Here` as the report's single prioritized action plan. Do not add a second `Next Steps` section unless the caller explicitly wants a separate follow-up roadmap.
-
 ## Audit Mode And Missing Evidence
 
 Default to a report-only SEO audit. Do not change crawl/index settings, redirects, metadata, content, internal links, structured data, analytics, or site templates unless the caller requests remediation. When remediation is requested, keep the pre-change assessment distinct from post-change checks and re-grade only from verified current search-facing evidence.
@@ -38,7 +36,7 @@ Infer site type, market, search goal, and representative intent from the caller'
 
 Use the template as a skeleton, not as text to copy blindly. Fill every placeholder, delete empty optional sections, and do not leave template instructions or rationale about why a section exists in the final report.
 
-- `Assessment Coverage`: write only report-facing bullets for `Assessed`, `Not assessed`, what the caller can provide or permit to improve confidence, and the expected impact of that evidence. Do not add a sentence explaining why the section appears first.
+- `Assessment Coverage`: the first section after the title, not a terse caveat list. Write only report-facing bullets for `Assessed`, `Not assessed`, what the caller can provide or permit for a deeper, fairer, or more accurate assessment, and the expected impact of that evidence. Do not add a sentence explaining why the section appears first.
 - `Category Applicability`: summarize which categories were scored, marked `N/A`, or marked `Not assessed`, and why. Do not quietly score categories that depend on unavailable target queries, market/geography, private analytics, backlink/rank data, or competitor evidence.
 - `Start Here`: keep this as the single prioritized action plan. Do not duplicate it later as `Next Steps` unless the caller requested a separate roadmap.
 - `Findings By Priority`: for each priority level, either list scoped findings or write one clear state such as `No scoped findings after review.` or `Not assessed; evidence limit: ...`.

@@ -34,8 +34,6 @@ Do not invent an official accessibility score. Record standards alignment separa
 - ACR/VPAT reporting uses support statuses such as `Supports`, `Partially Supports`, `Does Not Support`, and `Not Applicable` against applicable standards. It is not a 0-10 score. Source: https://www.section508.gov/sell/acr-vpat-faq/
 - WCAG 3 drafts describe Bronze, Silver, and Gold conformance concepts, but WCAG 3 is not the stable basis for Assess Accessibility grading unless the caller explicitly asks for draft-oriented analysis. Source: https://w3c.github.io/wcag3/guidelines/
 
-For web and web-like products, default the target to WCAG 2.2 AA unless project docs, legal scope, procurement requirements, or caller context specify otherwise. For non-web products, use the relevant platform guidance and use ACR/VPAT-style statuses only when compliance context applies.
-
 ## Project-Local Sources
 
 Always look for local source-of-truth documents:

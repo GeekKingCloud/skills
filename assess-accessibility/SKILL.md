@@ -25,8 +25,6 @@ When asked to use Assess Accessibility:
 
 Do not include test coverage or accessibility tooling gaps as standing categories unless the caller explicitly asks for them. Mention verification limits only where they affect confidence in the audit.
 
-Use `Assessment Coverage` as the first report section after the title, not a terse caveat list: state what was assessed, what was not assessed, what the caller can provide or permit for a deeper/fairer/more accurate assessment, and what that extra evidence would improve. Use `Start Here` as the report's single prioritized action plan. Do not add a second `Next Steps` section unless the caller explicitly wants a separate follow-up roadmap.
-
 ## Audit Mode And Missing Evidence
 
 Default to a report-only accessibility audit. Do not change components, styles, content, focus behavior, semantics, forms, or platform settings unless the caller requests remediation. When remediation is requested, keep the pre-change assessment distinct from post-change checks and re-grade only from verified current user-path evidence.
@@ -37,7 +35,7 @@ Infer product type, supported platforms, users, input methods, and likely assist
 
 Use the template as a skeleton, not as text to copy blindly. Fill every placeholder, delete empty optional sections, and do not leave template instructions or rationale about why a section exists in the final report.
 
-- `Assessment Coverage`: write only report-facing bullets for `Assessed`, `Not assessed`, what the caller can provide or permit to improve confidence, and the expected impact of that evidence. Do not add a sentence explaining why the section appears first.
+- `Assessment Coverage`: the first section after the title, not a terse caveat list. Write only report-facing bullets for `Assessed`, `Not assessed`, what the caller can provide or permit for a deeper, fairer, or more accurate assessment, and the expected impact of that evidence. Do not add a sentence explaining why the section appears first.
 - `Minimum UI Evidence`: include this section for UI-heavy targets. Mark each checklist item as `Done`, `Blocked`, or `N/A`; summarize the effect on scoring. Omit the section for non-UI artifacts only when the checklist genuinely does not apply.
 - `Standards And Claims`: state the target being judged against. Do not use it to repeat source notes.
 - Optional ACR/VPAT status: include a support-status section only when compliance or procurement scope applies; otherwise omit it.

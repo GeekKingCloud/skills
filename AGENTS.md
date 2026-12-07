@@ -12,8 +12,8 @@ This repository stores reusable, individually installable skills. Treat this fil
 
 ## Guidance Map
 
-| When you are...                                                                     | Read                                                                         |
-| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| When you are...                                                                     | Read                                                                                       |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | Adding, moving, renaming, or removing a package or repo-level file                  | [`docs/skills/repository/layout.md`](docs/skills/repository/layout.md)                     |
 | Working in the repo or checking repository-wide language                            | [`docs/skills/repository/workflow.md`](docs/skills/repository/workflow.md)                 |
 | Creating a skill or editing its entry point, frontmatter, prose, or output contract | [`docs/skills/authoring/foundations.md`](docs/skills/authoring/foundations.md)             |

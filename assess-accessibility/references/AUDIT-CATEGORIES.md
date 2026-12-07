@@ -148,20 +148,11 @@ Every assessed category score must include a one-line rationale naming the stron
 
 ## Evidence Modes
 
-Name the evidence mode before scoring:
-
-- `Source + rendered`: code and running UI were both inspected.
-- `Source only`: code was inspected, but the UI could not be rendered or interacted with.
-- `Rendered only`: a live app, website, prototype, screenshot set, or document output was inspected without source code.
-- `Artifact only`: a static file, image, PDF, email, export, or recording was inspected without interactive access.
+Name the evidence mode defined in `SKILL.md` before scoring.
 
 Missing source code is not a grade cap by itself. It lowers confidence, limits cause analysis, and usually makes fix directions less specific. Score rendered-only audits on observed behavior, reachable states, and available accessibility evidence.
 
 For UI-heavy targets, complete or explicitly account for the minimum UI evidence checklist in `SKILL.md` before scoring. Missing checklist proof should affect the categories it blocks, not appear as a generic caveat after a confident grade. Use `Not assessed` for applicable categories that could not be evaluated, and keep them out of the score table.
-
-Direct assistive-technology evidence means operating representative workflows with a screen reader or another relevant platform accessibility feature. Source semantics, rendered markup, automated checks, browser or platform accessibility trees, and inspector output are proxy evidence. Proxy evidence is valuable, but it is not direct assistive-technology interaction proof.
-
-For websites without source code, missing XML sitemaps, blocked route discovery, unavailable credentials, or inaccessible pages are evidence limits when they prevent a complete crawl. Do not score a missing XML sitemap as a user accessibility defect by itself. Score weak user-facing discovery when important pages or workflows cannot be found through navigation, search, breadcrumbs, footer links, an HTML sitemap, or equivalent information architecture.
 
 ## Core Coverage
 

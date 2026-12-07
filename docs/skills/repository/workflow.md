@@ -4,10 +4,7 @@ Read this when working in this repository or reviewing repository-wide language 
 
 ## Working in this repo
 
-- Start by reading the target skill's `SKILL.md`.
 - Keep context and examples close to the skill that uses them.
-- Update `README.md` when adding, renaming, or removing a top-level skill.
-- Follow the authoring guides routed from the root `AGENTS.md` for naming, tone, structure, and update rules.
 
 ## Language rules
 

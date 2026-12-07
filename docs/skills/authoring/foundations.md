@@ -23,10 +23,8 @@ Read this when creating a skill or changing its entry point, frontmatter, prose,
   - `helpers/` for smaller helper Markdown files
   - `templates/` for reusable output skeletons
 - Use `examples/` only when concrete sample inputs or outputs improve trigger behavior, output expectations, or forward-testing.
-- Existing `context/` folders may remain, but prefer `references/` for new reference material.
 - Omit `agents/openai.yaml` and similar client-specific metadata unless the repository intentionally adopts that metadata for all skills.
 - Keep the structure minimal. Add folders only when they serve the skill.
-- Template filenames must match the parent skill name in uppercase form, preserving kebab-case. Examples: `coach/templates/COACH.md`, `handoff/templates/HANDOFF.md`.
 
 ## Required `SKILL.md` pieces
 
