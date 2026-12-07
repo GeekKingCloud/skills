@@ -193,7 +193,7 @@ An `A` requires adequate current evidence across every applicable core category,
 Apply grade caps after averaging:
 
 - Any unresolved `Critical` finding applies a grade cap of `F`.
-- Any category scored `0-3` applies a grade cap of `D`.
+- Any applicable core category scored `0-3` applies a grade cap of `D`.
 - Any applicable core category scored `4-5` applies a grade cap of `B`.
 - Missing rendered or platform evidence for an interactive product applies a grade cap of `B`.
 - Missing keyboard/focus or responsive/mobile evidence for a UI-heavy product applies a grade cap of `B`.
