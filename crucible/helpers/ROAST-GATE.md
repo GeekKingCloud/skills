@@ -8,12 +8,7 @@ Dependency: the sibling `roast` skill, or an equivalent serious fallback review 
 
 ## Routes
 
-Crucible has exactly four valid routes:
-
-- `work-led-no-roast`: complete a supplied work source and run the non-Roast gates.
-- `work-led-scope-roast`: complete a supplied work source, then roast only the changed or created scope.
-- `work-led-whole-target-roast`: complete a supplied work source, then roast the whole current target.
-- `roast-led-whole-target`: roast the whole current target, use findings as the work queue, then remediate through the Gate Remediation Loop.
+Crucible has exactly four valid routes, defined in `SKILL.md` (Start And Work Route): `work-led-no-roast`, `work-led-scope-roast`, `work-led-whole-target-roast`, and `roast-led-whole-target`.
 
 ## Choosing Roast Scope
 

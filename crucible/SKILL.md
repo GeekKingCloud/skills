@@ -40,7 +40,7 @@ Use roles to create distinct reasoning surfaces, not decorative titles or unlimi
 - `roles/CHALLENGER.md`: attempt to falsify the current plan, artifact, or decision and identify consequential failure modes.
 - `roles/VERIFIER.md`: independently test material claims against current evidence. The maker cannot supply the independent Verifier pass for its own material claims or artifacts.
 
-Use separate Challenger and Verifier passes across each meaningful run and for every risk-bearing slice. Roles supplement the Execution Loop, Roast, Evidence Gate, risk/security, and readiness judgment; they never replace those gates. Challenger and Roast remain separate passes and outputs even when the same sub-agent performs them sequentially.
+Roles supplement the Execution Loop, Roast, Evidence Gate, risk/security, and readiness judgment; they never replace those gates. Challenger and Roast remain separate passes and outputs even when the same sub-agent performs them sequentially.
 
 Give every delegated role a bounded charter containing: role and core question; exact artifact or slice; authoritative context and allowed evidence; protected value or failure modes; expected output; non-goals and ownership boundary; current artifact revision, hash, or equivalent identifier; and closure or escalation condition. Let roles form independent first-pass conclusions before sharing other agents' conclusions.
 
@@ -52,13 +52,13 @@ Read `roles/OPTIONAL.md` only when the target needs a perspective not covered by
 
 Keep the loop invariant while adapting its evidence and vocabulary to the target:
 
-| Concept      | Software and release work                                           | Other directed targets                                                                                                                                       |
-| ------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Slice        | Code, test, config, package, or docs change                         | Document revision, redline group, design iteration, plan section, workflow change, or other coherent artifact increment                                      |
-| Verification | Tests, builds, linters, smoke checks, runtime behavior              | Requirement trace, factual/source check, calculation, render or visual inspection, scenario walkthrough, consistency check, acceptance review, or comparison |
-| Risk pass    | Application, dependency, data, permission, and operational security | Applicable safety, privacy, legal, financial, accessibility, reputational, contractual, or operational exposure                                              |
-| Cleanup      | Dead code, stale docs, unused fixtures, generated debris            | Stale sections, unresolved placeholders, duplicated content, stray markup, abandoned variants, inconsistent labels, or obsolete support material             |
-| Ready state  | Releasable or mergeable                                             | Publishable, deliverable, ready for owner or qualified review, executable, adoptable, or handoff-ready                                                       |
+Each line gives software and release work first, then other directed targets after `otherwise`:
+
+- Slice: code, test, config, package, or docs change; otherwise a document revision, redline group, design iteration, plan section, workflow change, or other coherent artifact increment.
+- Verification: tests, builds, linters, smoke checks, runtime behavior; otherwise a requirement trace, factual/source check, calculation, render or visual inspection, scenario walkthrough, consistency check, acceptance review, or comparison.
+- Risk pass: application, dependency, data, permission, and operational security; otherwise applicable safety, privacy, legal, financial, accessibility, reputational, contractual, or operational exposure.
+- Cleanup: dead code, stale docs, unused fixtures, generated debris; otherwise stale sections, unresolved placeholders, duplicated content, stray markup, abandoned variants, inconsistent labels, or obsolete support material.
+- Ready state: releasable or mergeable; otherwise publishable, deliverable, ready for owner or qualified review, executable, adoptable, or handoff-ready.
 
 Do not force software-only checks or release language onto another target. Do not weaken software mode: when the target is code or a release, run the full engineering, test, security, cleanup, docs/comment, and release-readiness path.
 
@@ -108,7 +108,7 @@ Delegate sensitive contracts, policies, private images, credentials, personal da
 Work in logically connected slices. For each slice:
 
 1. State the slice goal and verification target.
-2. Decide what can be delegated before editing. Select the core and any justified optional roles, write bounded charters, bind each review to the current artifact revision, and define closure. Use sub-agents by default for independent work such as source inspection, alternative generation, isolated creation or revision, risk review, verification review, contradiction search, or patch/artifact review. If sub-agents become unavailable or delegation is no longer allowed after startup approval, pause the Crucible run and ask whether to abort, wait for availability, or continue in explicitly degraded local-only mode.
+2. Decide what can be delegated before editing. Select the core and any justified optional roles, write bounded charters, bind each review to the current artifact revision, and define closure. Use sub-agents by default for the independent work listed in Sub-Agent Operating Model. If sub-agents become unavailable or delegation is no longer allowed after startup approval, pause the Crucible run and ask whether to abort, wait for availability, or continue in explicitly degraded local-only mode.
 3. Across each meaningful run, and for every risk-bearing slice, use distinct Challenger and Verifier passes when available. Let Challenger test the bounded plan or artifact question before convergence; let a Verifier who did not make the material claim or artifact check the completed current revision. Do not repeat both passes for trivial slices that do not change their reviewed claims. Preserve independent first passes and bounded disagreement resolution.
 4. Create, implement, revise, or remediate the slice with the smallest coherent change that satisfies the work source and target instructions.
 5. Add or update focused tests for software behavior and other durable checks when the slice changes an important claim, fixes a defect, touches a shared contract, or guards a regression.
