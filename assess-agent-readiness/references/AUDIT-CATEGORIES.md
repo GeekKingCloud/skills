@@ -172,7 +172,7 @@ An `A` requires adequate current evidence across every applicable core category.
 Apply grade caps after averaging:
 
 - Any unresolved `Critical` finding applies a grade cap of `F`.
-- Any category scored `0-3` applies a grade cap of `D`.
+- Any applicable core category scored `0-3` applies a grade cap of `D`.
 - Any applicable core category scored `4-5` applies a grade cap of `B`.
 - Missing live evidence for important runtime action surfaces applies a grade cap of `B`.
 - Missing API/tool execution evidence for an action-oriented product applies a grade cap of `C`.
