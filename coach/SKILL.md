@@ -7,7 +7,7 @@ description: Deeply review available coding-agent collaboration history, then pr
 
 Run a deep review of the available coding-agent collaboration record across tasks, projects, and sessions. The deliverable is a teaching report: show the caller how their communication patterns affect coding-agent behavior, then give better prompt moves, context-packaging habits, boundary-setting language, correction patterns, verification requests, handoff structures, durable instruction updates, and agent-enablement infrastructure habits for future work.
 
-This is primarily a communication-improvement skill. It should help new and seasoned coding-agent users understand how to ask for work, provide context, set autonomy boundaries, correct mistakes, request proof, reduce wasted tokens, and get stronger output from coding agents over time. It should also teach users when to ask agents to build durable maps, indexes, scripts, manifests, or other lightweight workbench infrastructure so repeated work becomes cheaper, more accurate, and easier to verify.
+This is primarily a communication-improvement skill for new and seasoned coding-agent users alike: better requests, less token waste, stronger output over time, and knowing when to ask agents for durable maps, indexes, scripts, manifests, or other lightweight workbench infrastructure that makes repeated work cheaper, more accurate, and easier to verify.
 
 Full-depth cross-session review is the normal route. Do not offer current-conversation feedback, single-artifact feedback, quick feedback, lightweight feedback, or medium-depth feedback as alternate modes. If the caller provides a limited corpus or the environment exposes only limited history, inspect that corpus deeply, state the corpus limit, and avoid claims that reach beyond it.
 
@@ -17,17 +17,16 @@ When asked to use Coach:
 1. Treat the request as a cross-session history review of the user's coding-agent communication unless the caller explicitly forbids history access.
 2. Inventory every exposed and authorized history source that may contain coding-agent collaboration.
 3. Build a full-depth sampling plan across available conversations, transcripts, summaries, artifacts, repos, successful sessions, corrected sessions, handoffs, and recovery records.
-4. Inspect enough evidence to support high-quality communication teaching, not merely a plausible report. When transcript/log paths are available and accessible, use them for findings that depend on exact wording, chronology, or user-agent behavior.
+4. Inspect enough evidence to identify repeated communication patterns, not isolated moments, and to support high-quality teaching, not merely a plausible report. When transcript/log paths are available and accessible, use them for findings that depend on exact wording, chronology, or user-agent behavior.
 5. State what cannot be accessed or verified.
 6. Decide whether the evidence is enough to generalize before analyzing patterns.
-7. Read enough evidence to identify repeated communication patterns, not isolated moments.
-8. Separate corpus coverage, sample depth, evidence fidelity, and confidence.
-9. Separate observed facts, interpretations, and recommendations.
-10. Convert each repeated pattern into a teachable collaboration lesson: observed user move, agent response effect, better wording, when to use it, and how to encode it as a prompt habit, repo guidance, AGENTS.md-style instruction block when that convention exists, skill rule, handoff pattern, or reusable context/tooling infrastructure.
+7. Separate corpus coverage, sample depth, evidence fidelity, and confidence.
+8. Separate observed facts, interpretations, and recommendations.
+9. Convert each repeated pattern into a teachable collaboration lesson: observed user move, agent response effect, better wording, when to use it, and how to encode it as a prompt habit, repo guidance, AGENTS.md-style instruction block when that convention exists, skill rule, handoff pattern, or reusable context/tooling infrastructure.
 
 If there is not enough evidence to produce reliable cross-session communication feedback, say so plainly and ask for better inputs. Never pretend to have read history that is unavailable. If enough relevant history appears to exist but the current run has not inspected it deeply enough, continue the inspection or label the result `Incomplete run` with the specific blocker.
 
-Do not let a single active conversation drive the report. Use the active conversation only as one supplemental evidence source, calibration point, or example of the current agent's behavior. If only the active conversation is available, stop with `Not enough evidence` instead of producing current-conversation feedback.
+Do not let a single active conversation drive the report. Use the active conversation only as one supplemental evidence source, calibration point, or example of the current agent's behavior; alone it never supports a report (see `Not enough evidence`).
 
 ## Full-depth run standard
 
@@ -49,7 +48,7 @@ Use only sources that are available in the current workspace or explicitly provi
 - local session summaries, memory files, or logs only when the user has asked for a history-based Coach review and the source is already exposed to the session
 - issue, pull request, commit, or ticket discussions only within the repo, project, account, or thread the user named or clearly authorized
 
-Prefer sources that expose multiple user-agent exchanges across time. Treat the active conversation as supplemental only; it cannot support the skill's overall teaching goal by itself.
+Prefer sources that expose multiple user-agent exchanges across time.
 
 Before sampling, perform a history discovery pass. Look across every exposed coding-agent history source available to the current session, including session indexes, summaries, logs, memory files, handoffs, project notes, repo guidance, issue or PR discussions, and user-provided exports. Do not stop at the current conversation, current workspace, or first history root found. Record which roots, tools, projects, and time ranges were searched, which were inaccessible, and why.
 
@@ -86,7 +85,7 @@ Sample across different interaction types when available:
 
 Require every claimed pattern to cite at least one evidence ID. If a pattern cannot be tied to reviewed evidence, do not include it as a finding.
 
-For a communication-improvement report, the full-depth run standard is required. If fewer than three independent evidence sources or fewer than two different tasks are available, stop with `Not enough evidence` or `Incomplete run` instead of presenting overall communication feedback.
+If fewer than three independent evidence sources or fewer than two different tasks are available, stop with `Not enough evidence` or `Incomplete run` instead of presenting overall communication feedback.
 
 ## Evidence sufficiency
 
@@ -111,7 +110,7 @@ Use `High confidence` when:
 Use `Medium confidence` when:
 - available evidence is real but the corpus itself is narrow because transcripts, tasks, repos, or difficult-session examples are missing or inaccessible
 - patterns are plausible but the accessible evidence mostly comes from one project, one session, one tool context, or one failure mode
-- recommendations should be treated as first-pass guidance because the evidence corpus is limited, not because the workflow chose a light scan
+- recommendations should be treated as first-pass guidance because the evidence corpus is limited
 
 Use `Low confidence` when:
 - examples are anecdotal or one-sided
@@ -128,7 +127,7 @@ Do not collapse all evidence quality into one label. Report at least:
 
 If only the current request or active conversation is available, do not produce a Coach report. Say: `I do not have enough cross-task collaboration history to give evidence-bound communication feedback. You can provide transcripts, summaries, project handoffs, or examples from several tasks.`
 
-If confidence is below high, the reason must be missing, inaccessible, narrow, summary-only, or one-sided evidence. Do not cite insufficient run depth as the reason for medium or low confidence in a completed report.
+If confidence is below high, the reason must be missing, inaccessible, narrow, summary-only, or one-sided evidence, never insufficient run depth.
 
 ## Communication teaching lens
 
@@ -207,7 +206,6 @@ Make recommendations concrete. Prefer examples such as:
 - `For a large structured corpus, ask the agent to propose the cheapest useful index, then validate it against a sample before relying on it.`
 - `If you are starting from zero, ask the agent: inspect this authorized folder, tell me what reusable note or map would help future sessions, create the smallest useful version, and include how to refresh it.`
 - `If you already have guidance files or workbench notes, ask the agent to find duplication, stale entries, missing verification commands, and unclear ownership before adding anything new.`
-- `Ask the agent to write durable repo guidance when the same correction repeats.`
 - `Tell the agent what history it may inspect before asking for a communication retrospective.`
 - `Ask the agent to state what context it needs before it gives broad collaboration advice.`
 - `For long work, ask for a reachable handoff note with changed files, commands, blockers, and next steps.`
@@ -223,9 +221,7 @@ Avoid vague advice such as `be more clear` unless it is paired with a specific r
 - Do not expose sensitive transcript details unnecessarily.
 - Paraphrase by default; quote only when exact wording is the evidence.
 - Redact private paths, names, tokens, and unrelated details when they are not needed.
-- Quote sparingly; summarize patterns unless exact wording matters.
 - Separate `Observed`, `Inferred`, and `Recommended`.
-- Tie each claimed pattern to evidence.
 - Include agent-side fixes as well as user-side suggestions.
 - Mark confidence and missing evidence clearly.
 - Prefer changes that reduce future coordination cost, such as prompt templates, repo guidance updates, handoff rules, and durable instructions.

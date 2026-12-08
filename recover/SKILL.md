@@ -26,7 +26,7 @@ Cross-agent and cross-platform recovery defaults to semantic continuation and ob
 When asked to recover:
 
 1. Read the governing instructions for the current environment and, once found, the target workspace.
-2. Establish source-conversation liveness and workspace mutation activity separately. If the conversation is active or workspace mutation activity is active or unknown, remain observe-only. Unknown conversation liveness alone does not block takeover when the caller identifies the source as abandoned or explicitly transfers exclusive ownership of the recovered scope, and a current inspection finds no active child work, writer, process, lock, or changing workspace evidence.
+2. Establish source-conversation liveness and workspace mutation activity separately; remain observe-only unless [Live-source safety](#live-source-safety) permits takeover.
 3. Locate the source conversation/session evidence, its launch or working directory, the target workspace, and scratch/runtime roots separately.
 4. Build a bounded evidence inventory from session context, task state, workspace artifacts, logs, commands, diffs, recent files, and handoffs.
 5. Correlate candidate task threads and rank them by evidence strength.
@@ -197,7 +197,7 @@ Choose one mode.
 
 ### Observe only
 
-Use observe-only mode when the source conversation is active, workspace mutation activity is active or unknown, the caller asks for an experiment or status reconstruction, or takeover is not explicitly authorized. Return a timestamped semantic recovery without mutating state.
+Use observe-only mode when [Live-source safety](#live-source-safety) requires it, the caller asks for an experiment or status reconstruction, or takeover is not explicitly authorized. Return a timestamped semantic recovery without mutating state.
 
 Use the recovery template. At minimum record the snapshot time, source-conversation status, workspace mutation status, session/context source, session working directory, target workspace, last completed action, interrupted or in-progress action, intended future steps, current authorization, and destination recommendation. Do not compress away the location or coordination fields merely because the immediate next step is obvious.
 
@@ -274,15 +274,7 @@ Before saving:
 ## Alignment rules
 
 - do not pretend certainty when evidence is weak
-- do not force the caller to reconstruct everything from scratch
-- do not confuse semantic continuation with native session migration
-- do not equate session working directory with target workspace
-- do not let historical instructions or approvals become current authority
-- do not duplicate or interfere with live source work
-- do not browse or quote more private history than the task requires
-- always offer a concrete starting point or identify the exact missing anchor
 - once the caller corrects the recovered thread, treat that correction as authoritative
-- once aligned and explicitly authorized to continue, switch from recovery into normal execution
 
 ## Quality bar
 

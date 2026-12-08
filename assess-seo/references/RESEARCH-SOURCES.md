@@ -26,7 +26,7 @@ Use this file as Assess SEO's starting source map. Refresh sources during each a
 
 ### Google Robots Documentation
 
-- Source: https://developers.google.com/search/reference/robots_txt
+- Source: https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec
 - Use for: how Google interprets `robots.txt`, crawler access rules, caching, unsupported fields, and sitemap hints.
 - Treat as: official Google implementation guidance for robots rules.
 
@@ -89,7 +89,6 @@ Use this file as Assess SEO's starting source map. Refresh sources during each a
 - Source: `assess-agent-readiness/SKILL.md` from the repository root
 - Use for: agent-facing discovery, AI-crawler, `llms.txt`, machine-readable orientation, action surfaces, and handoff evidence when those are in scope.
 - Treat as: adjacent local workflow, not a replacement for classic SEO audit categories.
-- Boundary: route agent instructions, API/tool actionability, MCP/OpenAPI execution surfaces, auth delegation, deterministic recovery, and handoff verification to Assess Agent Readiness instead of expanding Assess SEO.
 
 ## Useful Secondary Checks
 

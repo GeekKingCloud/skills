@@ -10,7 +10,7 @@ When editing a skill:
 - clean up stale or contradictory wording
 - describe only the current skill contract; remove legacy names, aliases, migration maps, and compatibility guidance for earlier versions of the skill
 - keep examples and templates in sync with the current instructions
-- update `README.md` if the top-level skill list changes
+- update `README.md` and `docs/skills/catalog/skill-map.md` when a skill is added, renamed, removed, reclassified, or given a material cross-skill relationship
 - check for product-specific references and replace them with neutral language
 
 ## Review checklist

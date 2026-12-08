@@ -47,8 +47,6 @@ When asked to use Assess Agent Readiness:
 
 Mention verification limits only where they affect confidence, scoring, or grade caps.
 
-Use `Assessment Coverage` as the first report section after the title, not a terse caveat list: state what was assessed, what was not assessed, what the caller can provide or permit for a deeper/fairer/more accurate assessment, and what that extra evidence would improve. Use `Start Here` as the report's single prioritized action plan. Do not add a second `Next Steps` section unless the caller explicitly wants a separate follow-up roadmap.
-
 ## Audit Mode And Missing Evidence
 
 Default to a report-only audit. Do not change agent instructions, crawl configuration, docs, schemas, APIs, tools, auth, or handoff behavior unless the caller requests remediation. When remediation is requested, keep the pre-change assessment distinct from post-change verification and re-grade only from verified current evidence.
@@ -59,7 +57,7 @@ Infer system type, agent profile, user task, and likely access boundaries from t
 
 Use the template as a skeleton, not as text to copy blindly. Fill every placeholder, delete empty optional sections, and do not leave template instructions or rationale about why a section exists in the final report.
 
-- `Assessment Coverage`: write only report-facing bullets for `Assessed`, `Not assessed`, what the caller can provide or permit to improve confidence, and the expected impact of that evidence. Do not add a sentence explaining why the section appears first.
+- `Assessment Coverage`: the first section after the title, not a terse caveat list. Write only report-facing bullets for `Assessed`, `Not assessed`, what the caller can provide or permit for a deeper, fairer, or more accurate assessment, and the expected impact of that evidence. Do not add a sentence explaining why the section appears first.
 - `Target Agent Profile`: name the agent profile, the user task, and whether the assessed path is public, authenticated, read-only, or action-oriented. If multiple profiles or auth surfaces have materially different evidence, separate them instead of blending them into one score.
 - `Agent Data And Action Path`: always answer this section directly. If the target has no API, data export, feed, SDK, CLI, MCP server, or other tool surface, state that explicitly, identify whether that is acceptable for the system type, and explain what agents must scrape or ask a human to do instead.
 - `Start Here`: keep this as the single prioritized action plan. Do not duplicate it later as `Next Steps` unless the caller requested a separate roadmap.

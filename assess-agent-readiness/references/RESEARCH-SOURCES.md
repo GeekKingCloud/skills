@@ -41,7 +41,6 @@ Use this file as Assess Agent Readiness's starting source map. Refresh sources d
 - Source: https://llmstxt.org/
 - Use for: emerging LLM-friendly Markdown site orientation and curated links.
 - Treat as: proposal/convention, not a general standard and not a guaranteed signal for major AI systems.
-- Audit note: missing `llms.txt` is not automatically a failure. It can be a readiness gap when the target needs LLM-friendly orientation and no equivalent exists.
 
 ### AGENTS.md
 
@@ -88,6 +87,5 @@ Use this file as Assess Agent Readiness's starting source map. Refresh sources d
 - Is the target primarily content retrieval, task execution, developer tooling, commerce, support, or operations?
 - Do public, authenticated, read-only, and write/action surfaces need separate scoring because evidence or capability differs materially?
 - Which standards are actually applicable, and which are only speculative conventions?
-- Are there public and authorized/private surfaces that need separate scoring?
 - What evidence is unavailable, and does that limit the grade or only lower confidence?
 - Is classic SEO readiness materially in scope, requiring an Assess SEO adjunct pass or a separate audit recommendation?
