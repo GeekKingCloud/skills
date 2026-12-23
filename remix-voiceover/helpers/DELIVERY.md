@@ -48,7 +48,7 @@ An existing contract output is not a repair blocker.
 - The delivery manifest records stream order, output hash, candidate hash, and decoded remixed-audio hash equality.
 - A diagnostic composite made from an existing mix or prior candidate can be evidence only; never deliver it for caller testing.
 
-Do not run ad-hoc mux commands to bypass `deliver`. If `deliver` refuses, run the repair commands it prints.
+Do not run ad-hoc mux commands to bypass `deliver`. On refusal, follow the repair steps with verified arguments and the same overwrite approval rule.
 
 ## Report Rules
 
@@ -85,7 +85,7 @@ If there is no delivery because work stopped before delivery, omit `--delivery`.
 ## Packet And Cleanup
 
 - Keep `probe.json`, `analysis.json`, `render_plan.json`, sibling `plan_validation.json`, `render_manifest.json`, `promotion_manifest.json`, `delivery.json`, `stop_state.json`, and promoted candidates until the transaction reaches a terminal state.
-- After successful delivery and passing stop validation, run guarded `rv cleanup` and verify the transaction root is absent before responding. This successful-run cleanup needs no separate approval because the command hash-verifies the final output and refuses to delete outside scratch.
+- After successful delivery and passing stop validation, run guarded `rv cleanup` and verify the transaction root is absent before responding. Only delete the private transaction created for this source. If ownership is unclear or the caller forbids deletion, stop and report the cleanup blocker.
 - Retain proof and candidates for awaiting-overwrite, scratch-only, failed, or blocked outcomes unless the caller explicitly requests cleanup.
 - After an interrupted render, report cleanup and partial-candidate disposition.
 - Treat a partial candidate without manifest lineage as failure evidence, not the strongest candidate.

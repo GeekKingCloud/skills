@@ -16,7 +16,7 @@ from typing import Any, Iterable
 class RvError(RuntimeError):
     def __init__(self, message: str, repair_commands: Iterable[str], code: int = 1) -> None:
         commands = "\n".join(f"  {command}" for command in repair_commands)
-        super().__init__(f"{message}\nRepair commands:\n{commands}")
+        super().__init__(f"{message}\nRepair commands: templates only; verify paths and permissions before use.\n{commands}")
         self.code = code
 
 

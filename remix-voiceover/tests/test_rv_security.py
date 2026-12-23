@@ -90,6 +90,23 @@ def test_non_finite_or_absurd_gain_fails_plan_validation(bad_gain: object) -> No
     assert "non_finite_plan_value" in classes
 
 
+def test_delivery_repair_does_not_grant_overwrite(tmp_path: Path) -> None:
+    source = tmp_path / "clip.mkv"
+    source.write_bytes(b"source")
+    mix = tmp_path / "mix.wav"
+    mix.write_bytes(b"candidate")
+    manifest = tmp_path / "promotion_manifest.json"
+    manifest.write_text(json.dumps({"candidate": {"path": str(mix), "sha256": sha256_file(mix)}}), encoding="utf-8")
+    (tmp_path / "delivery.json").hardlink_to(mix)
+    args = argparse.Namespace(
+        manifest=manifest, source=source, output=tmp_path / "clip-REMIX-VOICEOVER.mkv",
+        exact_output_request=None, allow_overwrite=False,
+    )
+    with pytest.raises(RvError, match="delivery JSON output") as error:
+        deliver_command(args)
+    assert "--allow-overwrite" not in str(error.value)
+
+
 def test_deliver_refuses_output_equal_to_source(tmp_path: Path) -> None:
     source = tmp_path / "clip.mkv"
     source.write_bytes(b"source-bytes")

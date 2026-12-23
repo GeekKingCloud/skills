@@ -5,7 +5,7 @@ description: Use when commentary/mic audio over game or background audio, or sin
 
 # Remix Voiceover
 
-Skill version: `2026-12-23.01`
+Skill version: `2026-12-23.02`
 
 Use this when a recording has commentary/mic audio and needs a repaired voiceover-style result. With one audio lane, repair that program without inventing a background component. With separate commentary and background/system lanes, align each component's sustained capture-level sections, place the background beneath the repaired commentary, and deliver `<source-stem>-REMIX-VOICEOVER.<source-extension>` beside the source.
 
@@ -20,7 +20,7 @@ The goal is a file a listener can enjoy without losing the commentary, losing th
 - Do not invent an arbitrary target, erase detected boundaries in the plan, substitute an ad-hoc renderer, waive a verifier row, or promote from prose. Ad-hoc measurements and listening may inform a supported adjustment but can never clear a gate.
 - You may suspect and investigate a source limitation. Only machine-produced terminal evidence may classify one.
 
-The CLI is the only promotion-proof authority. Every command verifies its input hash chain and prints repair commands for stale or mismatched state; follow those commands instead of working around the refusal.
+Only the CLI can prove promotion. Follow its repair steps without bypassing refusals. Printed commands are templates, not shell-safe input or permission: use the installed launcher and pass verified paths as literal arguments. Never paste interpolated paths into a shell or add `--allow-overwrite` without caller approval for that output.
 
 ## Completion Contract
 
@@ -65,7 +65,7 @@ Classify the run before `plan-init` or any rails adjustment:
 
 ## Workflow
 
-Create one `remix-voiceover`-prefixed scratch directory per source under Python's temp directory (`tempfile.gettempdir()`, which honours `TMPDIR`), and keep `TMPDIR` the same for the whole run. `<rv>` means `python <skill-dir>/scripts/rv.py`.
+Create a fresh, private `remix-voiceover`-prefixed scratch directory per source under Python's temp directory (`tempfile.gettempdir()`, which honours `TMPDIR`), and keep `TMPDIR` fixed. Cleanup removes that entire tree; never reuse a shared directory. `<rv>` means `python <skill-dir>/scripts/rv.py`.
 
 ### 1. Probe And Analyze
 
@@ -109,7 +109,7 @@ Keep `plan_validation.json` beside the plan. Validation failures are repair inst
 <rv> render --source <source> --plan <scratch>/render_plan.json --outdir <scratch>/candidates/c1 --manifest-out <scratch>/candidates/c1/render_manifest.json
 ```
 
-The toolkit renders direct-source mic and bed components separately and sums them without normalization. Declared peak control is mic-only; the bed and final mix are never limited. Do not replace this path with a custom renderer.
+Rendering needs FFmpeg 7.0 or newer (it loads the filter graph with `-/filter_complex`). The toolkit renders direct-source mic and bed components separately and sums them without normalization. Declared peak control is mic-only; the bed and final mix are never limited. Do not replace this path with a custom renderer.
 
 ### 5. Verify And Iterate
 
@@ -132,7 +132,7 @@ Interpret machine-owned outcomes with `helpers/OUTCOMES.md`. Do not manufacture 
 ### 6. Deliver And Report
 
 ```text
-<rv> deliver --manifest <promotion_manifest> --source <source> --output <contract-path> [--allow-overwrite]
+<rv> deliver --manifest <promotion_manifest> --source <source> --output <contract-path>
 <rv> validate-stop --report <scratch>/REMIX-VOICEOVER-report.md --manifest <promotion_manifest> --delivery <delivery.json> --json-out <scratch>/stop_state.json
 ```
 
