@@ -12,19 +12,7 @@ Read this when creating a skill or changing its entry point, frontmatter, prose,
 
 ## Naming and layout
 
-- Use a lowercase kebab-case folder name for each skill.
-- Match the folder name and frontmatter `name` unless there is a strong reason not to.
-- Put the required `SKILL.md` at the root of the skill folder.
-- Treat `SKILL.md` plus frontmatter `name` and `description` as the required portable contract.
-- Keep visible root-level directories reserved for skills except the folded repository guide at `docs/skills/`. Put repo-level branding and presentation files in `.assets/`.
-- Store supporting material in well-named subdirectories such as:
-  - `references/` for longer factual or background material
-  - `assets/` for static resources consumed by the skill's output, such as document templates, images, fonts, fixtures, or boilerplate
-  - `helpers/` for smaller helper Markdown files
-  - `templates/` for reusable output skeletons
-- Use `examples/` only when concrete sample inputs or outputs improve trigger behavior, output expectations, or forward-testing.
-- Omit `agents/openai.yaml` and similar client-specific metadata unless the repository intentionally adopts that metadata for all skills.
-- Keep the structure minimal. Add folders only when they serve the skill.
+Before naming or laying out a skill, read [the structure rules](../repository/layout.md#structure-rules): kebab-case folder matching frontmatter `name`, root `SKILL.md` with `name` and `description` as the portable contract, reserved root folders, support folders, optional `examples/`, no client metadata, and no empty scaffolding.
 
 ## Required `SKILL.md` pieces
 
@@ -45,12 +33,12 @@ Every `SKILL.md` should include:
 - Keep descriptions brief but not lossy; do not remove context that affects correct skill selection.
 - Keep descriptions vendor-neutral and reusable across tools and environments.
 
-Example:
+Illustrative example (not a skill in this repository):
 
 ```md
 ---
-name: recover
-description: Reconstruct interrupted work from recent context and workspace artifacts, then realign on the next step.
+name: changelog-draft
+description: Use when release notes are needed from merged changes; group them by impact, flag breaking changes, and draft an entry without publishing it.
 ---
 ```
 
