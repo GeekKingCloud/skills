@@ -14,6 +14,7 @@ Use this file as the default category map for Assess Accessibility audits. Omit 
 - Content And Comprehension
 - Priority Mapping
 - Category Score Rubric
+- Evidence Modes
 - Core Coverage
 - Final Score Rules
 
