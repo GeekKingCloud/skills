@@ -35,9 +35,9 @@ Use the Gate Remediation Loop:
 - rerun roast, a focused roast, or the closest equivalent verification after fixes
 - finish when the target is fit for the stated milestone and every material finding has an evidence-backed disposition
 
-Fix applicable current-milestone Critical and High findings by default. Fix Medium findings when they violate a current acceptance criterion or required invariant, create credible material harm in the present exposure, or the assurance posture makes them blockers. Fix other findings when proportionate; otherwise defer, accept, or exclude them with evidence. Do not batch unrelated Roast findings into one broad rewrite or refactor.
+Fix findings per the Blocking Rules in `PROPORTIONALITY.md`; fix other findings when proportionate; otherwise defer, accept, or exclude them with evidence. Do not batch unrelated Roast findings into one broad rewrite or refactor.
 
-Roast grade and Crucible gate disposition are separate. Report Roast's grade honestly. Do not require an A unless maximum assurance is caller-requested or justified by the current exposure; a B may be fit for the stated milestone under Roast's own rubric.
+Roast grade and Crucible gate disposition are separate. Report Roast's grade honestly; a B may be fit for the stated milestone under Roast's own rubric.
 
 If the grade is capped by documented external, owner-blocked, or unverifiable conditions, report roast status as `capped` with the final grade, evidence, unblocker, and next step. Do not keep rerunning roast solely because of a documented non-actionable cap.
 
