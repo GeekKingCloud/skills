@@ -271,11 +271,6 @@ Before saving:
 - include only evidence needed for continuation; never copy raw private history
 - require explicit approval before writing to a tracked, shared, or public destination
 
-## Alignment rules
-
-- do not pretend certainty when evidence is weak
-- once the caller corrects the recovered thread, treat that correction as authoritative
-
 ## Quality bar
 
 A good recovery lets a fresh coding agent answer:
