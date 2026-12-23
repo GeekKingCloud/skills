@@ -7,7 +7,7 @@ description: Capture restart-safe notes for unfinished work before a pause or tr
 
 Create a concise handoff for the next coding agent. Optimize for fast restart, not prose.
 
-Use this for outgoing state preservation, not an ordinary status update or completed-task summary. If the task is to reconstruct already interrupted work, switch to Recover rather than creating another handoff first. An explicit Handoff request retains the saved-note contract below, subject to current stop or no-write instructions.
+Use this for an outgoing pause or transfer, not a status update or completed-task summary. Use Recover to reconstruct interrupted work. Respect stop instructions. If the caller asks for text only or forbids writes, return the sanitized note inline with `Not written` and the reason; skip file selection.
 
 ## Quick start
 
@@ -31,17 +31,17 @@ Check the workspace instead of relying on memory:
 
 ## Choose the file location
 
-Default to a user-reachable file named `HANDOFF.md`:
+For a requested handoff with writing in scope, default to a user-reachable `HANDOFF.md`:
 
 - Use the explicit target repo, project folder, or workspace root when the caller names one.
 - Otherwise use the current working directory if it is the obvious active workspace.
 - Do not default to hidden tool scratch paths, temp UUID folders, client-specific runtime folders, or other locations a user is unlikely to open directly.
-- If multiple plausible roots exist, no writable project root is available, or the request only asks for handoff text without a clear workspace, ask one short location question before writing.
+- If multiple plausible roots exist or no project root is writable, ask one short location question before writing.
 - If a same-task `HANDOFF.md` already exists, update it in place.
 - If `HANDOFF.md` exists but appears to describe unrelated work, ask before replacing it; offer to append a dated section or write a clearly named adjacent file such as `HANDOFF-<topic>.md`.
 - After writing, state the final path and whether the file was created, updated, appended, or intentionally not written.
 
-Use the most exposed applicable visibility level. Remove secrets and unnecessary private details, and preserve exact paths or commands only when they are required to continue. Do not require blanket confirmation for a normal tracked handoff; ask only when necessary sensitive content or shared/public visibility creates an actual disclosure risk.
+Before writing, classify the destination at its most exposed level: ignored/local, tracked, shared or public. Remove secrets and unnecessary private details, and preserve exact paths or commands only when they are required to continue. Do not require blanket confirmation for a normal tracked handoff; ask only when necessary sensitive content or shared/public visibility creates an actual disclosure risk.
 
 ## Write the handoff
 
