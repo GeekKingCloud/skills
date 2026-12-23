@@ -5,7 +5,7 @@ description: Repair commentary-over-background audio or video, including single-
 
 # Remix Voiceover
 
-Skill version: `2026-07-13.01`
+Skill version: `2026-12-22.01`
 
 Use this when a recording has commentary/mic audio and needs a repaired voiceover-style result. With one audio lane, repair that program without inventing a background component. With separate commentary and background/system lanes, align each component's sustained capture-level sections, place the background beneath the repaired commentary, and deliver `<source-stem>-REMIX-VOICEOVER.<source-extension>` beside the source.
 
@@ -64,7 +64,7 @@ Classify the run before `plan-init` or any rails adjustment:
 
 ## Workflow
 
-Use one scratch directory under the system temp per run. `<rv>` means `python <skill-dir>/scripts/rv.py`.
+Create one `remix-voiceover`-prefixed scratch directory per source under Python's temp directory (`tempfile.gettempdir()`, which honours `TMPDIR`), and keep `TMPDIR` the same for the whole run. `<rv>` means `python <skill-dir>/scripts/rv.py`.
 
 ### 1. Probe And Analyze
 
@@ -145,7 +145,7 @@ After delivery succeeds and `validate-stop` passes:
 <rv> cleanup --scratch <scratch> --delivery <delivery.json> --stop-state <scratch>/stop_state.json
 ```
 
-The guarded command verifies that the transaction is under system temp, the final output exists outside scratch and matches the delivery hash, the report/promotion/delivery/stop chain is intact, and the tree contains no links or junctions before deleting it. Verify `<scratch>` no longer exists. A success response is forbidden until cleanup reports `status=cleaned`. Do not run it for scratch-only, awaiting-overwrite, failed, or blocked outcomes.
+The guarded command verifies that the transaction is under system temp and its name starts with `remix-voiceover`, the final output exists outside scratch and matches the delivery hash, the report/promotion/delivery/stop chain is intact, and the tree contains no links or junctions before deleting it. Verify `<scratch>` no longer exists. A success response is forbidden until cleanup reports `status=cleaned`. Do not run it for scratch-only, awaiting-overwrite, failed, or blocked outcomes.
 
 ## Stop Rules
 
