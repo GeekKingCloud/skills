@@ -85,7 +85,7 @@ Require every claimed pattern to cite at least one evidence ID. If a pattern can
 
 ## Evidence sufficiency
 
-Before writing the main report, decide whether the evidence itself supports overall communication feedback. Run depth is not a legitimate reason to lower confidence in a finished report; it is a reason to keep reviewing or stop with `Incomplete run`.
+Before writing the main report, decide whether the evidence itself supports overall communication feedback. Run depth is not a legitimate reason to lower confidence in a finished report: if confidence is below high, the reason must be missing, inaccessible, narrow, summary-only, or one-sided evidence, and insufficient run depth is a reason to keep reviewing or stop with `Incomplete run`.
 
 Use `Enough for report` when the evidence supports multiple concrete patterns across tasks and includes enough user-agent exchange detail to distinguish user communication from agent behavior.
 
@@ -124,8 +124,6 @@ Do not collapse all evidence quality into one label. Report at least:
 - `Pattern confidence`: high, medium, or low for each major finding
 
 If only the current request or active conversation is available, do not produce a Coach report. Say: `I do not have enough cross-task collaboration history to give evidence-bound communication feedback. You can provide transcripts, summaries, project handoffs, or examples from several tasks.`
-
-If confidence is below high, the reason must be missing, inaccessible, narrow, summary-only, or one-sided evidence, never insufficient run depth.
 
 ## Communication teaching lens
 

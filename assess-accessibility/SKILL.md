@@ -115,7 +115,7 @@ For source-unavailable targets:
 - use keyboard-only walkthroughs for every core workflow that can be reached
 - use screen reader, platform accessibility inspector, or browser accessibility-tree tools when available
 - avoid claiming implementation causes when only rendered behavior is visible
-- record credentials, permissions, geography, feature flags, blocked routes, and authentication limits as evidence limits
+- record credential availability (never credential values), permissions, geography, feature flags, blocked routes, and authentication limits as evidence limits
 - score only observed behavior and reachable states; do not infer hidden screens, account types, or implementation quality
 - make fix directions behavior-level when source is unavailable, such as "expose this control as a button with a programmatic name" rather than naming a component or file
 - cap only for evidence actually missing, per the grade caps in `references/AUDIT-CATEGORIES.md` (missing source alone is not a cap)
