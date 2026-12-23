@@ -5,9 +5,7 @@ description: Deeply review available coding-agent collaboration history, then pr
 
 # Coach
 
-Run a deep review of the available coding-agent collaboration record across tasks, projects, and sessions. The deliverable is a teaching report: show the caller how their communication patterns affect coding-agent behavior, then give better prompt moves, context-packaging habits, boundary-setting language, correction patterns, verification requests, handoff structures, durable instruction updates, and agent-enablement infrastructure habits for future work.
-
-This is primarily a communication-improvement skill for new and seasoned coding-agent users alike: better requests, less token waste, stronger output over time, and knowing when to ask agents for durable maps, indexes, scripts, manifests, or other lightweight workbench infrastructure that makes repeated work cheaper, more accurate, and easier to verify.
+Run a deep review of the available coding-agent collaboration record across tasks, projects, and sessions. The deliverable is a teaching report, primarily communication improvement for new and seasoned coding-agent users alike: show the caller how their communication patterns affect coding-agent behavior, then give better prompt moves, context-packaging habits, boundary-setting language, correction patterns, verification requests, handoff structures, and durable instruction updates for future work, for better requests, less token waste, and stronger output over time, and teach when to ask agents for durable maps, indexes, scripts, manifests, or other lightweight workbench infrastructure that makes repeated work cheaper, more accurate, and easier to verify.
 
 Full-depth cross-session review is the normal route. Do not offer current-conversation feedback, single-artifact feedback, quick feedback, lightweight feedback, or medium-depth feedback as alternate modes. If the caller provides a limited corpus or the environment exposes only limited history, inspect that corpus deeply, state the corpus limit, and avoid claims that reach beyond it.
 
@@ -50,11 +48,11 @@ Use only sources that are available in the current workspace or explicitly provi
 
 Prefer sources that expose multiple user-agent exchanges across time.
 
-Before sampling, perform a history discovery pass. Look across every exposed coding-agent history source available to the current session, including session indexes, summaries, logs, memory files, handoffs, project notes, repo guidance, issue or PR discussions, and user-provided exports. Do not stop at the current conversation, current workspace, or first history root found. Record which roots, tools, projects, and time ranges were searched, which were inaccessible, and why.
-
 Do not claim access to private chats, hidden history, inaccessible memories, or external systems. If a source would materially improve the report but is unavailable, list it under missing evidence.
 
 Do not browse unrelated or sensitive local histories just because they exist. For a Coach request, first look for exposed indexes, summaries, handoffs, repo guidance, or user-provided history that clearly relate to prior coding-agent work. If the available index points to relevant session summaries or transcript paths, follow those references deeply enough to meet the full-depth run standard. If the available history boundary is unclear or would require reading unrelated records, ask before expanding.
+
+Before sampling, perform a history discovery pass. Look across every exposed coding-agent history source available to the current session, including session indexes, summaries, logs, memory files, handoffs, project notes, repo guidance, issue or PR discussions, and user-provided exports. Do not stop at the current conversation, current workspace, or first history root found. Record which roots, tools, projects, and time ranges were searched, which were inaccessible, and why.
 
 When using summaries or memory files, label them as summary-derived, cite their scope or date when available, and do not infer exact wording, intent, or chronology unless the underlying transcript or log supports it.
 
@@ -85,8 +83,6 @@ Sample across different interaction types when available:
 
 Require every claimed pattern to cite at least one evidence ID. If a pattern cannot be tied to reviewed evidence, do not include it as a finding.
 
-If fewer than three independent evidence sources or fewer than two different tasks are available, stop with `Not enough evidence` or `Incomplete run` instead of presenting overall communication feedback.
-
 ## Evidence sufficiency
 
 Before writing the main report, decide whether the evidence itself supports overall communication feedback. Run depth is not a legitimate reason to lower confidence in a finished report; it is a reason to keep reviewing or stop with `Incomplete run`.
@@ -98,6 +94,8 @@ Use `Preliminary due to evidence fidelity` when the run covers enough tasks but 
 Use `Preliminary only` when the available evidence itself is real but thin, yet still covers more than the active conversation. Label recommendations as first-pass guidance and avoid broad claims about the user's general communication style.
 
 Use `Not enough evidence` when there are no actual examples of user-agent collaboration, no accessible history, only the current request or active conversation is available, or the reviewed material is too narrow to support overall communication feedback.
+
+If fewer than three independent evidence sources or fewer than two different tasks are available, stop with `Not enough evidence` or `Incomplete run` instead of presenting overall communication feedback.
 
 Use `Incomplete run` when enough evidence likely exists but the workflow could not access or inspect it completely because of permissions, context limits, unavailable transcript paths, tool failures, or an explicit stop. This is not a finished Coach report. Include what was reviewed, what remains, and what access or time is needed to complete the full-depth review.
 
@@ -162,14 +160,14 @@ Agent enablement infrastructure:
 - Recommend a durable workbench only when evidence shows repeated lookup cost, context-limit friction, inconsistent answers, slow re-inspection, or recurring questions over the same corpus.
 - Let the coding agent propose the simplest useful representation: a Markdown inventory for small stable corpora, a JSON/CSV manifest for structured metadata, a script or command for repeatable inspection, or a local database/index for large structured recurring queries.
 - Require a validation or refresh rule for any generated map, index, database, or manifest so future agents know when it is accurate enough to use and when it must be rebuilt.
-- Avoid overbuilding. If the reviewed work was one-off, small, fast to inspect directly, or likely to change before reuse, say no infrastructure is needed.
+- Avoid overbuilding.
 - Frame this as helping agents think with better materials, not as making the user responsible for internal agent reasoning.
 
 Choose the infrastructure recommendation lane from evidence:
 - `Foundation`: use when the user has little or no durable agent-facing infrastructure, or their history shows they mainly point agents at raw files, folders, logs, tickets, or transcripts. Recommend one small first step, such as asking the agent to inventory an authorized scope, capture important commands or file roles, and propose where a short reusable note should live. Give beginner-safe wording and avoid assuming the user knows what kind of artifact to create.
 - `Growth`: use when the user already has some repo guidance, maps, scripts, handoffs, project notes, or conversation patterns about improving agent workflows. Recommend the next refinement: splitting reusable context by purpose, adding refresh/staleness rules, adding verification commands, turning repeated critique or review expectations into a gate, or consolidating scattered notes into the existing source of truth.
 - `Advanced`: use only when evidence shows the user already maintains meaningful agent workbench structure. Recommend higher-leverage improvements such as generated inventories, local indexes, command catalogs, task-specific specialist prompts, or critique/check gates, but still require scope, validation, and cleanup rules.
-- `Not applicable`: use when reviewed work is one-off, small, fast to rediscover, too unstable, or unsupported by evidence. Do not cap the overall feedback report for this; simply omit the infrastructure section or state that no durable workbench is needed.
+- `Not applicable`: use when reviewed work is one-off, small, fast to inspect directly or rediscover, too unstable or likely to change before reuse, or unsupported by evidence. Do not cap the overall feedback report for this; simply omit the infrastructure section or state that no durable workbench is needed.
 
 Every major user-side recommendation must include:
 - `Observed pattern`: what the user actually did across reviewed evidence
@@ -185,8 +183,6 @@ Treat Coach as a communication audit and teaching report, not a user-blame exerc
 ## Output guidance
 
 Use the report template in `templates/COACH.md` when the user wants a full report or when the evidence is substantial.
-
-If the evidence sufficiency decision is `Not enough evidence`, stop after the insufficiency response. Do not fill a full report with generic coaching.
 
 When using the template, omit sections or items that the evidence cannot support unless the absence itself is useful to report.
 

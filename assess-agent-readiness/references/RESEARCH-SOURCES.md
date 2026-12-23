@@ -4,7 +4,7 @@ Use this file as Assess Agent Readiness's starting source map. Refresh sources d
 
 ## Source Rules
 
-- Initial baseline checked: 2026-05-22.
+- Initial baseline checked: 2026-05-22; rechecked 2026-12-22.
 - Prefer primary sources and official documentation.
 - Record access dates in the final report.
 - Distinguish accepted standards from proposals, conventions, vendor guidance, and commentary.
@@ -26,7 +26,7 @@ Use this file as Assess Agent Readiness's starting source map. Refresh sources d
 
 ### Robots Exclusion Protocol
 
-- Source: https://www.rfc-editor.org/rfc/rfc9309
+- Source: https://www.rfc-editor.org/rfc/rfc9309.html
 - Use for: `robots.txt` behavior and crawler access policy.
 - Treat as: accepted internet standard for robots exclusion behavior.
 
@@ -68,7 +68,7 @@ Use this file as Assess Agent Readiness's starting source map. Refresh sources d
 
 ### Assess SEO Skill
 
-- Source: `assess-seo/SKILL.md` from the repository root
+- Source: the sibling `assess-seo` skill (`../assess-seo/SKILL.md`), when installed
 - Use for: generic search-crawler discovery, classic SEO readiness, human organic-search visibility, search intent, keyword coverage, snippets, local/entity SEO, performance/page experience, measurement, competitive visibility, rankings, and traffic opportunity.
 - Treat as: adjacent local workflow, not a replacement for Assess Agent Readiness's agent-readiness audit categories.
 
