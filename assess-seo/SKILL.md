@@ -27,7 +27,7 @@ When asked to use Assess SEO:
 1. Identify the target site, page set, business, market, geography, content type, and search goals.
 2. Read local project context first when source is available, such as `AGENTS.md`, README files, CMS docs, route files, SEO config, content templates, structured data, sitemap generation, redirects, and analytics docs.
 3. Determine the evidence mode: `Source + live`, `Source only`, `Live only`, or `Artifact only`.
-4. Determine site-type category applicability before scoring, including which categories are applicable, `N/A`, or `Not assessed` because evidence such as target queries, geography, Search Console, analytics, rank, backlink, crawl, or competitor data is unavailable.
+4. Determine site-type category applicability before scoring with the applicability notes in `references/AUDIT-CATEGORIES.md`, including which categories are applicable, `N/A`, or `Not assessed` because evidence such as target queries, geography, Search Console, analytics, rank, backlink, crawl, or competitor data is unavailable.
 5. Push for the strongest evidence practical before scoring: run the project when source is available and safe, inspect reachable production or development URLs, check live crawl files and route status, and use lightweight network checks such as DNS, ping, headers, or HTTP probes when they clarify reachability or host behavior.
 6. Research the current search baseline before judging. Prefer current primary sources and record sources used with access dates.
 7. Inspect the live or source surface: crawl policy, indexability, sitemap, canonicals, redirects, status codes, rendered content, metadata, headings, structured data, links, media, performance signals, local/entity data, and visible conversion paths.
@@ -96,13 +96,10 @@ Missing Search Console, analytics, backlink, rank-tracking, or server-log access
 
 ## Site-Type And Evidence Defaults
 
-Before scoring, decide which categories apply to the target's site type and evidence. Use this section to avoid inflating scores from weak or unavailable data.
+Before scoring, decide which categories apply to the target's site type and evidence, so weak or unavailable data does not inflate scores.
 
 - Crawl, indexing, metadata, content, internal linking, structured data, and page experience usually apply to public websites, landing pages, documentation sites, ecommerce pages, local-business sites, and content libraries.
-- Search intent and query coverage require stated search goals, representative query themes, known keywords, or enough market/page evidence to derive them responsibly. If none are available, mark the category `Not assessed` or keep findings explicitly preliminary instead of assigning a confident score.
-- Local, entity, and brand signals apply when the target represents a business, location, service area, person, organization, product, venue, or brand that search systems and users need to identify. Mark local-specific checks `N/A` for non-local products or docs, but keep entity/brand clarity when ownership or source trust matters.
-- Measurement, diagnostics, and change control require Search Console, analytics, crawl exports, logs, rank tracking, release records, or equivalent project evidence. If those are unavailable, mark unavailable subareas `Not assessed`; do not penalize unrelated public-page readiness unless the caller asked for a data-backed growth plan.
-- Competitive visibility and off-site signals require a known market/geography, representative SERPs, competitor set, review/citation evidence, backlink/profile data, or caller-provided competitive context. If those are missing, mark the category `Not assessed` or score only the directly observed subset with a clear confidence limit.
+- Search intent, local/entity/brand, measurement, and competitive categories depend on stated search goals, an identifiable entity, private data, or market evidence: decide `N/A`, `Not assessed`, explicitly preliminary findings, or a confidence-limited subset with the applicability notes in `references/AUDIT-CATEGORIES.md`.
 - Ecommerce, marketplace, local-business, documentation, and content-library targets may need different category weights. Do not treat a category as applicable merely because it exists in the default map; explain `N/A` and `Not assessed` decisions in `Assessment Coverage` and `Category Applicability`.
 
 ## Standards Baseline

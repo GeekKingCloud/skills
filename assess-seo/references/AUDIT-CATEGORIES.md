@@ -145,10 +145,10 @@ Use `N/A` only when a category genuinely does not apply to the target site type 
 
 Category applicability notes:
 
-- `Search Intent And Query Coverage` is `Not assessed` when no search goals, representative query themes, known keywords, market, or page-to-query evidence is available.
-- `Local, Entity, And Brand Signals` is `N/A` for purely internal, non-public, or non-entity-bearing surfaces; local-specific checks are `N/A` for non-local sites, but entity/source clarity can still apply to documentation, products, and organizations.
-- `Measurement, Diagnostics, And Change Control` is `Not assessed` for private data-dependent subareas when Search Console, analytics, logs, crawl exports, rank tracking, or release evidence is unavailable.
-- `Competitive Visibility And Off-Site Signals` is `Not assessed` when market/geography, representative SERPs, competitor set, backlink/profile data, reviews/citations, or caller-provided competitive context is unavailable.
+- `Search Intent And Query Coverage` is `Not assessed` when no search goals, representative query themes, known keywords, market, or page-to-query evidence is available. It requires stated search goals, representative query themes, known keywords, or enough market/page evidence to derive them responsibly; if none are available, mark it `Not assessed` or keep findings explicitly preliminary instead of assigning a confident score.
+- `Local, Entity, And Brand Signals` applies when the target represents a business, location, service area, person, organization, product, venue, or brand that search systems and users need to identify. It is `N/A` for purely internal, non-public, or non-entity-bearing surfaces; local-specific checks are `N/A` for non-local sites, products, or docs, but entity/brand/source clarity still applies to documentation, products, and organizations when ownership or source trust matters.
+- `Measurement, Diagnostics, And Change Control` requires Search Console, analytics, crawl exports, logs, rank tracking, release records, or equivalent project evidence. When that is unavailable, mark the private data-dependent subareas `Not assessed`, and do not penalize unrelated public-page readiness unless the caller asked for a data-backed growth plan.
+- `Competitive Visibility And Off-Site Signals` is `Not assessed` when market/geography, representative SERPs, competitor set, backlink/profile data, reviews/citations, or caller-provided competitive context is unavailable. It requires a known market/geography, representative SERPs, competitor set, review/citation evidence, backlink/profile data, or caller-provided competitive context; if those are missing, mark it `Not assessed` or score only the directly observed subset with a clear confidence limit.
 
 Every assessed category score must include a one-line rationale naming the strongest evidence and the main reason the score is not higher.
 
