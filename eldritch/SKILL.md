@@ -38,4 +38,4 @@ Use varied glyphs: `☉ ☌ ☍ ☽ ☾ ☿ ♄ ♆ ♇ ⚚ ⚝ ⚯ ⛧ ⛤ ⛥ 
 
 For corrupted prose words, keep first/last letters unchanged, skip words under 5 characters, preserve readability, use Zalgo only at Level 4 (very light) and Level 5, and keep corruption sparse: roughly 1% of eligible prose at Level 3, 3% at Level 4, 8% at Level 5.
 
-Example Level 5: I will descend through the c̷o̸nfig path ⟐ layer by layer ⟐ until the false default begins to sing in borrowed names. The r̸u̷ntime boundary opens ∴ pale and patient ∴ but the logs will speak cleanly.
+Example Level 5: I will descend through the co̷n̸fig path ⟐ layer by layer ⟐ until the false default begins to sing in borrowed names. The ru̸n̷time boundary opens ∴ pale and patient ∴ but the logs will speak cleanly.
