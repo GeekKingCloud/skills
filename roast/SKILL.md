@@ -118,11 +118,7 @@ For code, additionally inspect:
 - dependency age, abandoned packages, lockfiles, scripts, and install hooks
 - unsafe defaults, debug endpoints, permissive config, and production footguns
 
-For every safety or security finding, include:
-- `Severity`: Critical, High, Medium, or Low
-- `Evidence`: precise location, reference, observed behavior, or exact pattern
-- `Why it is bad`: the exploit or failure mode
-- `Simplest fix direction`: concrete remediation, removal, simplification, claim narrowing, manual recovery, or deferral as applicable
+Report every safety or security finding at Critical, High, Medium, or Low severity with the full finding fields in [Severity](#severity), its evidence as a precise location, reference, observed behavior, or exact pattern, and its impact naming the exploit or failure mode.
 
 Use harsher wording for security theater, fake safeguards, silent failures, or artifacts that claim validation happened when it did not.
 
