@@ -85,7 +85,7 @@ Use this file as Assess Agent Readiness's starting source map. Refresh sources d
 - What solution or coding-agent profile is realistic for this system: browser-mediated research agent, API/tool consumer, repository agent, documentation agent, or a caller-specific workflow?
 - What is the agent trying to retrieve, decide, update, purchase, book, compare, generate, or verify for the user?
 - Is the target primarily content retrieval, task execution, developer tooling, commerce, support, or operations?
-- Do public, authenticated, read-only, and write/action surfaces need separate scoring because evidence or capability differs materially?
+- Do public, authenticated, authorized/private, read-only, and write/action surfaces need separate scoring because evidence or capability differs materially?
 - Which standards are actually applicable, and which are only speculative conventions?
 - What evidence is unavailable, and does that limit the grade or only lower confidence?
 - Is classic SEO readiness materially in scope, requiring an Assess SEO adjunct pass or a separate audit recommendation?

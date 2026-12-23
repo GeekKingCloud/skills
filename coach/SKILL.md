@@ -182,7 +182,7 @@ Treat Coach as a communication audit and teaching report, not a user-blame exerc
 
 Use the report template in `templates/COACH.md` when the user wants a full report or when the evidence is substantial.
 
-When using the template, omit sections or items that the evidence cannot support unless the absence itself is useful to report.
+When using the template, omit sections or items that the evidence cannot support unless the absence itself is useful to report. Include only prompt patterns that directly answer an evidence-supported friction or strength, never generic prompt advice.
 
 For general communication-improvement requests, include advice that is portable across coding-agent versions. Call out where the advice is capability-sensitive, such as giving more explicit boundaries to less capable agents or delegating more discovery to stronger agents that can inspect repositories and history safely.
 

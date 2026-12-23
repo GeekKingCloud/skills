@@ -21,6 +21,7 @@ Do not:
 
 - recommend bypassing auth, rate limits, robots policy, or terms of service
 - invent API/tool support without evidence
+- make sample API/tool calls unless credentials and permission are both available, in any evidence mode (credentials alone are not permission)
 
 Infer system type, agent profile, user task, and likely access boundaries from the caller's prompt, target, source, docs, or live surface. Ordinary missing evidence is not a stop gate: continue, mark affected applicable categories `Not assessed`, and apply the reference's grade limits. Ask only when the target or main agent goal is genuinely indeterminate. If the available evidence cannot support a meaningful judgment of that goal, report findings and evidence needs as `Not graded` instead of averaging a partial view.
 
@@ -134,7 +135,7 @@ For live-only targets:
 
 - discover public routes through navigation, footer links, sitemap files, robots hints, indexed search results, docs indexes, `llms.txt`, and in-page links
 - inspect response codes, headers, metadata, structured data, canonical URLs, rendered text, docs indexes, and public API/tool descriptions
-- test sample API/tool calls only when credentials and permission are available
+- test sample API/tool calls only under the permission rule in Audit Mode And Missing Evidence
 - avoid claiming implementation causes when only external behavior is visible
 - record credential availability (never credential values), geography, feature flags, rate limits, robots policy, blocked routes, and authentication limits as evidence limits
 - score only observed behavior and reachable states
