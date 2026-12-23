@@ -136,7 +136,7 @@ For live-only targets:
 - inspect response codes, headers, metadata, structured data, canonical URLs, rendered text, docs indexes, and public API/tool descriptions
 - test sample API/tool calls only when credentials and permission are available
 - avoid claiming implementation causes when only external behavior is visible
-- record credentials, geography, feature flags, rate limits, robots policy, blocked routes, and authentication limits as evidence limits
+- record credential availability (never credential values), geography, feature flags, rate limits, robots policy, blocked routes, and authentication limits as evidence limits
 - score only observed behavior and reachable states
 
 ## Boundaries
