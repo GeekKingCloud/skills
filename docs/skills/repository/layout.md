@@ -35,7 +35,7 @@ Optional examples may live in `examples/` when they support trigger behavior, ou
 
 ## Structure rules
 
-- The folder name is the skill name and should be lowercase kebab-case.
+- The folder name is the skill name and should be lowercase kebab-case. Match the frontmatter `name` to it unless there is a strong reason not to.
 - `SKILL.md` is required and is the entry point for the skill.
 - `SKILL.md` frontmatter must include `name` and `description`; treat those fields as the portable skill-selection contract.
 - `docs/` is the only visible root-level non-skill folder; repository guidance lives under `docs/skills/`. Use `.assets/` for repo presentation assets and do not add other visible non-skill roots without an explicit repository-wide reason.
@@ -45,27 +45,12 @@ Optional examples may live in `examples/` when they support trigger behavior, ou
 - `assets/` is for static resources consumed by the skill's output, such as document templates, images, fonts, fixtures, or boilerplate.
 - `helpers/` is for smaller supporting Markdown files that belong to the parent skill.
 - `templates/` is for reusable output skeletons when a skill needs them.
+- `scripts/` is for code the skill runs, invoked from `SKILL.md`; a skill that ships code keeps its tests in `tests/` beside it.
 - `examples/` is optional and only for concrete sample inputs or outputs that improve trigger behavior, output expectations, or forward-testing.
 - Existing `context/` folders may remain, but prefer `references/` for new reference material.
 - `agents/openai.yaml` and similar client-specific metadata files are optional and should be omitted unless this repository adopts them consistently.
 - Only create directories that the skill actually uses. Avoid empty scaffolding.
 
-## Helpers
+## Helpers and templates
 
-Some skills may need smaller helper files for specialized subtasks. When that happens:
-
-- Put them under the parent skill's `helpers/` directory.
-- Store each helper as a focused Markdown file such as `helpers/CHECKLIST.md`.
-- Keep helpers tightly scoped to the parent skill's needs.
-- Do not treat helper files as standalone top-level skills.
-
-## Templates
-
-Use `templates/` only for reusable output skeletons that the skill asks the coding agent to follow. Name each template after the parent skill in uppercase form, preserving kebab-case.
-
-Examples:
-
-- `coach/templates/COACH.md`
-- `handoff/templates/HANDOFF.md`
-
-Do not create empty `templates/` folders. Keep workflow notes, tone files, and checklists in `helpers/`, not `templates/`.
+Helpers (focused Markdown under the parent skill's `helpers/`, never standalone skills) and templates (output skeletons named after the skill in uppercase, such as `coach/templates/COACH.md`) follow [Supporting Files](../authoring/supporting-files.md#helpers).

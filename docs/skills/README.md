@@ -4,7 +4,7 @@ This directory is the folded repository guide. The root [`AGENTS.md`](../../AGEN
 
 ## Repository
 
-- [`repository/layout.md`](repository/layout.md) — package shape, top-level installability, repository files, helpers, and templates.
+- [`repository/layout.md`](repository/layout.md) — package shape, top-level installability, repository files, and support folders.
 - [`repository/workflow.md`](repository/workflow.md) — repository work sequence and agent-neutral language.
 
 ## Authoring

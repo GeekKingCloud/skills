@@ -4,20 +4,7 @@ Read only the sections relevant to support material being added or changed.
 
 ## Agent-agnostic language
 
-Do not tie a skill to a named assistant, model, or vendor. When you need a neutral actor term, prefer `coding agent`.
-
-Avoid:
-
-- `Use when <product-name> needs to resume...`
-- `Ask <assistant-name> to summarize...`
-- `This skill is for <tool-name> sessions...`
-
-Prefer:
-
-- `Use when a coding agent needs to resume interrupted work...`
-- `Use when interrupted work needs to be resumed...`
-- `Use when a summary is needed before handoff...`
-- `Use when the current session lacks enough context...`
+Do not tie a skill to a named assistant, model, or vendor. When you need a neutral actor term, prefer `coding agent`. Phrases to avoid and prefer: [Language rules](../repository/workflow.md#language-rules).
 
 ## Helpers
 
@@ -25,7 +12,7 @@ If a skill needs smaller helper files:
 
 - Put them under the parent skill's `helpers/` directory.
 - Keep each helper narrowly scoped.
-- Store helpers as ordinary Markdown files such as `helpers/TRIAGE-CHECKLIST.md`.
+- Store helpers as ordinary Markdown files such as `helpers/CHECKLIST.md` or `helpers/TRIAGE-CHECKLIST.md`.
 - Do not model helpers as nested standalone skills.
 - Document helper usage from the parent skill when the relationship is not obvious.
 
@@ -44,7 +31,7 @@ Examples:
 - `coach/templates/COACH.md`
 - `handoff/templates/HANDOFF.md`
 
-Do not use generic names like `REPORT.md` or `SUMMARY.md` when the template belongs to a specific skill. Do not create empty `templates/` folders.
+Do not use generic names like `REPORT.md` or `SUMMARY.md` when the template belongs to a specific skill. Do not create empty `templates/` folders. Keep workflow notes, tone files, and checklists in `helpers/`, not `templates/`.
 
 ## References
 

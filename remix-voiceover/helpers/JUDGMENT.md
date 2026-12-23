@@ -4,13 +4,7 @@ Use this helper for evidence the coding agent must confirm and the bounded adjus
 
 ## Feedback Mode
 
-Classify the request before `plan-init` or any rails adjustment.
-
-- Use `listener-feedback-rerun` when the caller mentions a prior attempt, says to try again, or describes listening symptoms such as mic too quiet or background too close.
-- Use `fresh-repair` only when no retry or listening symptom is present.
-- If a retry is implied but the concrete feedback is not accessible, ask one clarifying question before rendering.
-- Express caller calibration through one bounded, evidence-backed `rails_adjustment` and corresponding validated plan fields across all recoverable regimes, never a timestamp-only spot fix.
-- Prove direction-of-change with `verify`; a louder-feeling result made only by lowering the bed does not satisfy "more present" commentary.
+Classify the request per `SKILL.md` Feedback Mode before `plan-init` or any rails adjustment.
 
 Pipeline record:
 
@@ -45,7 +39,7 @@ Pipeline record:
 Confirm the macro-regime map before setting gains.
 
 - A macro regime is a sustained capture-level plateau for one component. Confirm mic and bed maps independently; a bed level step does not split the mic and a mic step does not split the bed.
-- The default detector requires 120 seconds of directional evidence on both sides, with a bounded file-edge exception for an opening or closing plateau. This deliberately keeps 30-60 second expressive passages inside a regime. Lower `--min-plateau-seconds` only when source evidence identifies a shorter real capture transition; the override is recorded in analysis and the report.
+- The default detector requires 120 seconds of directional evidence on both sides, with a bounded file-edge exception for an opening or closing plateau. This deliberately keeps 30-60 second expressive passages inside a regime. Lower `--min-plateau-seconds` only when source evidence identifies a shorter real capture transition; the override is recorded in analysis and the report. `--step-min-db` and `--speech-threshold-below-body-db` are the other bounded analyzer parameters; `<rv> analyze --help` gives each default and bound.
 - Pauses, breaths, menu silence, background-only gaps, yells, and whispers stay inside a regime unless raw evidence shows a capture state change.
 - Merge speech-active groups across no-speech gaps when body level and capture behavior match.
 - Split only on local evidence: speech-body step, capture-level drop or recovery, or hot shift.
