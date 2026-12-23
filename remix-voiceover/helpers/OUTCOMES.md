@@ -62,6 +62,8 @@ Every failing promotion-manifest row identifies one action scope (plan-validatio
 - `external`: missing tool, source, permission, or resource.
 - `none`: no runnable work remains.
 
+Today `true_peak_unmeasured` (an ffmpeg build without true-peak output) is the only `toolkit-change` row, so it yields `toolkit-limited`, not `external-blocked`. `external`, `caller-action`, and `source_terminal` rows are reserved and not emitted.
+
 ## Final report rule
 
 State both the run status and outcome class. The run status describes workflow state; the outcome class explains why.

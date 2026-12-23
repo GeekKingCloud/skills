@@ -96,14 +96,6 @@ Examples should:
 
 ## Skill size and decomposition
 
-Keep `SKILL.md` focused on when to use the skill, the execution path, and the quality bar. Split supporting material out when the entry point becomes hard to scan.
-
-Use:
-
-- `templates/` for reusable output skeletons
-- `helpers/` for tone variants, checklists, or workflow notes
-- `references/` for background/reference material
-- `assets/` for output resources and static skill inputs
-- `examples/` for sample inputs and outputs
+Keep `SKILL.md` focused on when to use the skill, the execution path, and the quality bar. Split supporting material out into the folders above when the entry point becomes hard to scan; tone variants, checklists, and workflow notes go in `helpers/`.
 
 For skills with multiple templates, use `SKILL-NAME.md` as the primary template and `SKILL-NAME-VARIANT.md` for variants.

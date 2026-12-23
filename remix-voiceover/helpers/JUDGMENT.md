@@ -96,6 +96,7 @@ Use reviewed samples to choose the safest next repair or shared target; they do 
 - Detector silence, threshold math, fatigue, or repeated candidate failure is not proof that a source is unrecoverable.
 - Use direct raw-source or artifact evidence plus `analysis.json` clean-gain headroom.
 - Generate and review a lineage-bound A/B packet yourself when playback is available and subjective damage is in question. Do not ask the caller to review scratch samples mid-run. Separate commentary quality, noise/background quality, and overall quality; objective metrics alone do not certify subjective quality.
+- Record a review only after actually listening, with `audition --reviewed --reviewed-by <who>` and all three quality ratings (`--commentary-quality`, `--background-quality`, `--overall-quality`); without playback, leave the packet unreviewed.
 - A digital capture-level drop is not unrecoverable merely because the needed lift is large; cite the regime headroom and repair it when the floor dropped equally.
 - When a noisy or analog-limited capture cannot take the needed lift after the safety margin, use bed yield or bounded target lowering instead of overgain. Stop with a limitation report only when the promotion manifest supplies an eligible machine-owned outcome with no `current-plan` action.
 
