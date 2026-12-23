@@ -77,7 +77,7 @@ Classify unresolved evidence gaps by readiness risk:
 - `Low`: a narrow edge case, non-core environment or audience, minor supporting claim, or convenience claim lacks direct proof.
 - `Nitpick`: wording can be tightened without changing the readiness decision.
 
-Applicable current-milestone Critical and High evidence gaps block readiness by default. Medium evidence gaps block when they leave a current acceptance criterion or required invariant unsupported, create credible material harm in the present exposure, or the assurance posture makes them blockers. An explicit support or completeness claim blocks only while the claimed current behavior remains materially unsupported; narrow or defer a non-required claim instead of adding product machinery merely to preserve it.
+Evidence gaps block by the Blocking Rules in `PROPORTIONALITY.md`. An explicit support or completeness claim blocks only while the claimed current behavior remains materially unsupported; narrow or defer a non-required claim instead of adding product machinery merely to preserve it.
 
 Low and nitpick findings do not block readiness when they are documented and do not make the final report overclaim. A review-process invalidation blocks reliance on the affected evidence, not the artifact; rerun the narrowest check against a stable current subject.
 

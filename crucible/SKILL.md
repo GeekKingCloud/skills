@@ -68,10 +68,7 @@ Before route selection, read `helpers/PROPORTIONALITY.md` and state the run cont
 
 - `Target and scope`: the authoritative source artifact and the exact surface allowed to change.
 - `Work source`: the supplied instructions or whole-target Roast queue that defines the work.
-- `Current milestone and assurance posture`: the present lifecycle state and what becomes true after this run.
-- `Present exposure and recoverability`: current blast radius and how safely the state can be undone or recreated.
-- `Current required invariants and deferred lifecycle gates`: what must hold now and what belongs to a named later milestone.
-- `Complexity boundary, blocker policy, and reframe trigger`: how much machinery is justified, what blocks now, and when the Steward must reconsider direction.
+- the Startup Contract fields in `helpers/PROPORTIONALITY.md`: current milestone, assurance posture, present exposure, recoverability, current required invariants, deferred lifecycle gates, complexity boundary, blocker policy, and reframe trigger.
 - `Intended ready state`: release, merge, publish, deliver, submit for owner or qualified approval, execute, adopt, or hand off.
 - `Success criteria`: the observable result and quality bar that end the loop.
 - `Evidence mode`: source, rendered or live behavior, artifact comparison, external references, or a combination.
@@ -128,7 +125,7 @@ Read `helpers/ROAST-GATE.md` when choosing Roast scope, running Roast, using Roa
 
 ## Evidence Gate
 
-Use `helpers/EVIDENCE-GATE.md` as Crucible's default proof-boundary mechanism for every run. Maintain it as a running internal ledger throughout every creation or implementation slice, assessment remediation, Roast remediation, risk or security fix, cleanup fix, and readability/supporting-material change. Run a final Evidence Gate sweep only after selected assessment gates, Roast, risk/security, cleanup, and readability/supporting-material passes are stable.
+Use `helpers/EVIDENCE-GATE.md` as Crucible's default proof-boundary mechanism for every run. Maintain it as a running internal ledger throughout every creation or implementation slice, assessment remediation, Roast remediation, risk or security fix, cleanup fix, and readability/supporting-material change. Run its final sweep last, in the Gate Remediation Loop order below.
 
 The Evidence Gate verifies that material outcome, behavior, content, quality, compatibility, safety, publication, delivery, cleanup, remediation, and final-report claims are supported by current-run evidence. It is not a duplicate Roast or a standalone report: unresolved current-milestone evidence blockers become work items for the Crucible Execution Loop. Narrow unsupported claims, add missing verification, or fix contradicted behavior before claiming a slice, gate finding, or final target is complete.
 
@@ -145,13 +142,13 @@ Use the same outer loop for every gate that runs, whether it is the default Evid
 7. Rerun the narrowest affected skill, review, or verification against a stable current revision.
 8. Repeat while each cycle reduces material current-milestone risk. Invoke the Steward reframe when a trigger in `helpers/PROPORTIONALITY.md` fires.
 
-Finish the gate when no current-milestone blocker remains, required claims are verified or honestly narrowed, and every other material finding has an evidence-backed disposition. Do not require an A grade unless the caller requested maximum assurance or the assurance posture and present exposure justify it. A lower Roast grade may still be fit for the stated milestone; report it without inflating it.
+Finish the gate when no current-milestone blocker remains, required claims are verified or honestly narrowed, and every other material finding has an evidence-backed disposition. The grade target follows the Terminal Rule in `helpers/PROPORTIONALITY.md`.
 
 Do not keep rerunning a gate solely because of deferred hardening, an honestly narrowed non-required claim, a documented external or owner-blocked condition, or a defensible subjective disagreement. Ask the caller only when resolution changes scope, acceptance criteria, complexity boundary, risk acceptance, or another authority boundary.
 
 Do not use deferral, acceptance, external ownership, unverifiability, or process invalidation as an escape hatch for applicable current-milestone blockers. When classification is uncertain, run the narrowest useful check or Steward review before deciding.
 
-Run gate remediation loops sequentially when later fixes can invalidate earlier evidence. For work-led hardening, finish the initial creation or implementation loop while maintaining the Evidence Gate ledger. Run selected adjunct assessment gates in the concrete order documented by `helpers/ASSESSMENT-GATES.md`, converting current blockers and selected proportionate fixes into Execution Loop slices and updating the evidence ledger after each fix. Run the Roast gate after assessment fixes so Roast reviews the final assessed state, again treating current blockers and selected fixes as Execution Loop slices with evidence-ledger updates. Then run risk and security, cleanup, and readability/supporting-material passes. If those later passes materially change the Roast-reviewed target, rerun a focused or whole-target Roast against the changed surface and disposition its findings before the final Evidence Gate sweep. After all mutating passes and any required Roast rerun are stable, run the final Evidence Gate sweep against the completed state and final readiness claims. Parallelize independent investigation inside a loop when it will not create conflicting edits, but integrate changes through the main Execution Loop.
+Run gate remediation loops sequentially when later fixes can invalidate earlier evidence. For work-led hardening, finish the initial creation or implementation loop while maintaining the Evidence Gate ledger. Run selected adjunct assessment gates in the concrete order documented by `helpers/ASSESSMENT-GATES.md`, converting current blockers and selected proportionate fixes into Execution Loop slices and updating the evidence ledger after each fix. Run the Roast gate after assessment fixes so Roast reviews the final assessed state, again treating current blockers and selected fixes as Execution Loop slices with evidence-ledger updates. Then run risk and security, cleanup, and readability/supporting-material passes. If those later passes materially change the Roast-reviewed target, rerun a focused or whole-target Roast against the changed surface and disposition its findings before the final Evidence Gate sweep. After all mutating passes and any required Roast rerun are stable, run the final Evidence Gate sweep against the completed state and final readiness claims. Parallelize independent investigation, review, and small patches inside a loop or pass when they will not create conflicting edits, but integrate changes through the main Execution Loop.
 
 ## Adjunct Assessment Gates
 
@@ -163,7 +160,7 @@ When an assessment is required or justified by that selection rule, read `helper
 
 Run a dedicated risk and security pass after gate remediation loops are complete and before cleanup. Scale it to the target: keep the full security pass for software, data, automation, or operational surfaces, and select applicable safety, privacy, legal, financial, accessibility, reputational, contractual, or execution risks for other targets. Mark irrelevant lenses `N/A`; do not invent risk findings to fill a category.
 
-Prefer a separate sub-agent for this pass when available, especially when the change touches inputs, permissions, storage, shell commands, dependencies, network boundaries, sensitive claims, obligations, user safety, or generated artifacts. Parallelize independent risk investigation and focused review when it will not create conflicting edits.
+Prefer a separate sub-agent for this pass when available, especially when the change touches inputs, permissions, storage, shell commands, dependencies, network boundaries, sensitive claims, obligations, user safety, or generated artifacts.
 
 Inspect:
 - purpose-level failure, dangerous ambiguity, unsupported claims, misleading presentation, missing ownership, irreversible decisions, and unsafe assumptions
@@ -180,7 +177,7 @@ Classify and disposition confirmed issues through `helpers/PROPORTIONALITY.md`, 
 
 ## Cleanup Gate
 
-Run cleanup after risk and security fixes are stable and before the readability/supporting-material sweep. Treat it as a bounded final proportionality pass over every task-owned changed file and the directly affected flow, not permission for a broad refactor. Inspect immediate owners and consumers when needed to judge a concrete candidate, but restrict edits to the task-owned surface unless an adjacent correction is required for correctness or safety. Report other worthwhile cleanup without silently expanding scope. Parallelize independent cleanup checks and small cleanup patches when they do not conflict.
+Run cleanup after risk and security fixes are stable and before the readability/supporting-material sweep. Treat it as a bounded final proportionality pass over every task-owned changed file and the directly affected flow, not permission for a broad refactor. Inspect immediate owners and consumers when needed to judge a concrete candidate, but restrict edits to the task-owned surface unless an adjacent correction is required for correctness or safety. Report other worthwhile cleanup without silently expanding scope.
 
 Ask what current requirement, reachable state, demonstrated failure or risk, stable domain concept or boundary, demonstrated reuse, or supported external or persisted contract pays for each added or materially changed layer, guard, fallback, helper, abstraction, configuration surface, compatibility path, or test. Justification alone does not prove placement: keep each responsibility at its narrowest conventional owner, and retain duplicate defense-in-depth only when it protects a distinct boundary or invariant lifetime.
 
@@ -188,18 +185,9 @@ Remove speculative or unsupported machinery that makes the current solution hard
 
 Route material cleanup fixes through the Execution Loop, rerun every affected check, and repeat until no material in-scope excess remains. If cleanup materially changes the Roast-reviewed target, follow the existing focused or whole-target Roast rerun rule before the final Evidence Gate sweep.
 
-Before final response or handoff:
-
-1. Recheck version-control or saved-artifact status.
-2. Confirm there are no new orphaned files or variants, unused helpers, stale sections or fixtures, obsolete comments, outdated support material, dead imports, unresolved placeholders, stray markup, or accidental generated artifacts.
-3. Confirm local commits were created for each logical slice when commits were authorized. If commits were not authorized, summarize commit-ready groups.
-4. Confirm verification commands and results.
-5. Confirm slice-level sub-agent reviews were integrated, or explain why review was performed locally.
-6. Confirm no current-milestone blocker remains, and report every deferred, accepted, external, owner-blocked, or unverifiable material risk with its disposition.
-
 ## Readability And Supporting Material
 
-Do a focused readability sweep after gate remediation loops, the final risk and security pass, and cleanup are stable. Review the target plus its comments, annotations, rationale, instructions, labels, examples, citations, and supporting material as applicable. Parallelize independent reviews and updates when they do not conflict, then reconcile the final wording and presentation locally.
+Do a focused readability sweep after gate remediation loops, the final risk and security pass, and cleanup are stable. Review the target plus its comments, annotations, rationale, instructions, labels, examples, citations, and supporting material as applicable. Reconcile final wording and presentation locally.
 
 Keep good comments:
 - explain tricky algorithms, unusual constraints, compatibility requirements, security decisions, and non-obvious failure handling
@@ -215,21 +203,16 @@ For non-code targets, also remove stale headings, repeated passages, unexplained
 
 ## Final Output
 
-Keep the final report concise and evidence-based:
+Before final response or handoff:
 
-- what work source was completed
-- work route and work source used
-- current milestone, assurance posture, present exposure, recoverability, complexity boundary, blocker policy, and reframe trigger
-- logical slices completed and commits created, if any
-- how sub-agents and roles were used, including artifact revisions, maker/verifier independence, and material disagreement outcomes, or why they were unavailable or disallowed
-- target-appropriate tests, checks, comparisons, renders, walkthroughs, or other verification run
-- Evidence Gate ledger summary, final sweep status, unresolved claim gaps, and whether final claims were narrowed to match proof
-- slice-level peer review, gate remediation loops, risk and security pass, cleanup, readability/supporting-material sweep, and Roast gate scope, status, grade, and cap or blocker reason
-- Gate Remediation Loop status for every selected adjunct assessment gate, including gate name, run/skipped/unavailable/capped/blocked status, final grade or equivalent, cap or blocker reason, and unresolved findings
-- unresolved findings, dispositions, deferred lifecycle gates, and readiness blockers
-- whether the final state is fit for the stated milestone and ready to release, merge, publish, deliver, submit for approval, execute, adopt, or hand off
+1. Recheck version-control or saved-artifact status.
+2. Confirm there are no new orphaned files or variants, unused helpers, stale sections or fixtures, obsolete comments, outdated support material, dead imports, unresolved placeholders, stray markup, or accidental generated artifacts.
+3. Confirm local commits were created for each logical slice when commits were authorized. If commits were not authorized, summarize commit-ready groups.
+4. Confirm verification commands and results.
+5. Confirm slice-level sub-agent reviews were integrated, or explain why review was performed locally.
+6. Confirm no current-milestone blocker remains, and report every deferred, accepted, external, owner-blocked, or unverifiable material risk with its disposition.
 
-Use `templates/CRUCIBLE.md` as the final report skeleton.
+Keep the final report concise and evidence-based: use `templates/CRUCIBLE.md` as the final report skeleton and fill every field it asks for.
 
 If the work cannot reach its intended ready state, say what blocks it and what exact next step would unblock it.
 

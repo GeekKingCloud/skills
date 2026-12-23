@@ -4,7 +4,7 @@ Use this file as Assess SEO's starting source map. Refresh sources during each a
 
 ## Source Rules
 
-- Initial baseline checked: 2026-05-22.
+- Initial baseline checked: 2026-05-22; robots RFC, helpful content, and Core Web Vitals entries rechecked 2026-12-22.
 - Prefer primary sources and official documentation.
 - Record access dates in the final report.
 - Distinguish accepted standards from proposals, conventions, vendor guidance, and commentary.
@@ -32,7 +32,7 @@ Use this file as Assess SEO's starting source map. Refresh sources during each a
 
 ### Robots Exclusion Protocol
 
-- Source: https://www.rfc-editor.org/rfc/rfc9309
+- Source: https://www.rfc-editor.org/rfc/rfc9309.html
 - Use for: `robots.txt` syntax and crawler access policy.
 - Treat as: accepted internet standard for robots exclusion behavior.
 
@@ -62,13 +62,13 @@ Use this file as Assess SEO's starting source map. Refresh sources during each a
 
 ### Google Helpful Content Guidance
 
-- Source: https://developers.google.com/search/blog/2022/08/helpful-content-update and https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Source: https://developers.google.com/search/docs/fundamentals/creating-helpful-content and https://developers.google.com/search/docs/ranking/ranking-systems-guide; historical: https://developers.google.com/search/blog/2022/08/helpful-content-update
 - Use for: helpful content, people-first content, expertise, trust signals, and content quality framing.
-- Treat as: guidance for evaluating content quality, not a direct scoring formula.
+- Treat as: guidance for evaluating content quality, not a direct scoring formula. The 2022 helpful content system became part of Google's core ranking systems in March 2024 (ranking systems guide); don't cite it as a separate current update.
 
 ### Core Web Vitals And Page Experience
 
-- Source: https://web.dev/vitals/ and https://developers.google.com/search/docs/appearance/page-experience
+- Source: https://web.dev/articles/vitals and https://developers.google.com/search/docs/appearance/page-experience
 - Use for: performance, responsiveness, visual stability, mobile usability, and page-experience considerations.
 - Treat as: official/practical guidance; evaluate with available field and lab evidence.
 
