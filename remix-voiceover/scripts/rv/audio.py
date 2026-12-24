@@ -343,7 +343,7 @@ def _render_segment_batch(
         f"{(batch_end - batch_start) / 48000.0:.12f}",
         "-i",
         str(raw_component),
-        "-filter_complex_script",
+        "-/filter_complex",
         str(script_path),
         "-map",
         "[out]",

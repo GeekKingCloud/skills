@@ -93,7 +93,7 @@ Use `Preliminary due to evidence fidelity` when the run covers enough tasks but 
 
 Use `Preliminary only` when the available evidence itself is real but thin, yet still covers more than the active conversation. Label recommendations as first-pass guidance and avoid broad claims about the user's general communication style.
 
-Use `Not enough evidence` when there are no actual examples of user-agent collaboration, no accessible history, only the current request or active conversation is available, or the reviewed material is too narrow to support overall communication feedback.
+Use `Not enough evidence` when there are no actual examples of user-agent collaboration, no accessible history, only the current request or active conversation is available, or the reviewed material is too narrow to support overall communication feedback; then stop after the insufficiency response.
 
 If fewer than three independent evidence sources or fewer than two different tasks are available, stop with `Not enough evidence` or `Incomplete run` instead of presenting overall communication feedback.
 

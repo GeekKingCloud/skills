@@ -430,5 +430,5 @@ def _container_supports_multiple_audio(output: Path) -> bool:
 def _repair(manifest_path: Path, source: Path, output: Path) -> list[str]:
     return [
         f'python remix-voiceover/scripts/rv.py verify --manifest "<render_manifest.json>" --plan "<render_plan.json>" --analysis "<analysis.json>" --json-out "{manifest_path}"',
-        f'python remix-voiceover/scripts/rv.py deliver --manifest "{manifest_path}" --source "{source}" --output "{output}" --allow-overwrite',
+        f'python remix-voiceover/scripts/rv.py deliver --manifest "{manifest_path}" --source "{source}" --output "{output}"',
     ]

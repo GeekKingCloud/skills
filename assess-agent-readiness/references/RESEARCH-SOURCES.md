@@ -68,7 +68,7 @@ Use this file as Assess Agent Readiness's starting source map. Refresh sources d
 
 ### Assess SEO Skill
 
-- Source: the sibling `assess-seo` skill (`../assess-seo/SKILL.md`), when installed
+- Source: `assess-seo/SKILL.md` from the repository root, when the sibling skill is available
 - Use for: generic search-crawler discovery, classic SEO readiness, human organic-search visibility, search intent, keyword coverage, snippets, local/entity SEO, performance/page experience, measurement, competitive visibility, rankings, and traffic opportunity.
 - Treat as: adjacent local workflow, not a replacement for Assess Agent Readiness's agent-readiness audit categories.
 
