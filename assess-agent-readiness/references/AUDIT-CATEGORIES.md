@@ -61,7 +61,6 @@ Inspect:
 - coverage parity between public pages, docs, apps, exports, APIs, feeds, and private/authenticated states
 - data provenance, update cadence, stable IDs, canonical records, timestamps, and citation or attribution fields
 - limits that force brittle scraping, manual lookup, screenshots, PDFs, browser-only navigation, or guesswork for core data retrieval
-- whether public, authenticated, read-only, and action-oriented surfaces need separate scores because evidence or capability differs materially
 
 ## Action Surfaces And Protocols
 

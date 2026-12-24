@@ -114,7 +114,7 @@ When audio and game sound overlap, lower confidence rather than silently repairi
 
 ## Stage 2: Reconstruct Creator-Memory Notes
 
-This stage must work from any timestamped transcript, including one produced in an earlier run. Use `templates/RECOLLECT.md` to select the depth-specific output template.
+This stage must work from any timestamped transcript, including one produced in an earlier run.
 
 ### 1. Read for chronology before themes
 
@@ -227,8 +227,6 @@ Revise the notes, not the transcript. Stop after the audit resolves concrete omi
 - Use concise working-note language, not polished article paragraphs. Full recollection adds coverage and retrieval detail, not ornamental prose.
 - Include timestamps for substantive reactions and examples. A timestamp range is better than a falsely precise instant.
 - Quote sparingly; use exact quotes only when phrasing itself is useful and verified.
-- Separate creator statements from cautious synthesis.
-- Preserve conflicting reactions instead of forcing a verdict.
 - State the evidence mode and transcription limitations at the top.
 - If the source is too thin to support preview notes, say so and provide only what the transcript supports.
 

@@ -45,7 +45,7 @@ Use the most exposed applicable visibility level. Remove secrets and unnecessary
 
 ## Write the handoff
 
-Prefer short sections with concrete facts:
+Fill `templates/HANDOFF.md`; keep sections short and concrete. Field guidance:
 - `Goal`: the final outcome the work is aiming for
 - `Workflow Stage`: discovery, implementation, validation, review, or another precise phase
 - `Status`: where the work stopped and why a handoff is needed
@@ -58,12 +58,7 @@ Prefer short sections with concrete facts:
 ## Quality bar
 
 Make the note useful to a fresh reader with no hidden context:
-- reference real paths and identifiers only when continuation needs them
 - mention exact errors or failing checks when relevant
 - separate facts from guesses
 - prefer imperative next steps over vague suggestions
 - keep it skimmable; dense notes are better than long narratives
-
-## Output format
-
-Use `templates/HANDOFF.md` as the output skeleton.

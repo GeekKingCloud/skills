@@ -25,7 +25,6 @@
 
 - Sources used and checked/accessed dates:
 - Applicable standards or platform expectations:
-- Target level or status model:
 - Target users, devices, input methods, and assistive-technology assumptions:
 
 ## Minimum UI Evidence
@@ -46,7 +45,6 @@
 - Target standard or platform guidance:
 - Target conformance level or support status model:
 - Evaluated scope:
-- Evidence limits:
 - Conformance claim status: `Not claimed unless the caller explicitly requested a formal conformance evaluation.`
 
 ## Key Observations

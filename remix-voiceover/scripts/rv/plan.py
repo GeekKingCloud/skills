@@ -1094,8 +1094,6 @@ def _v2_gain_rows(plan: dict[str, Any], analysis: dict[str, Any]) -> list[dict[s
                 rows.append(_fail("invalid_judgment", f"{lane} segment {seg.get('id')} judgment {seg.get('judgment')!r} is invalid", f"use one of {sorted(_ALLOWED_JUDGMENTS)}"))
             gain = float(seg.get("gain_db") or 0.0)
             if lane == "mic" and gain > default_ceiling:
-                if "source_limit" in seg:
-                    rows.append(_fail("unsupported_source_limit", f"mic segment {seg.get('id')} contains obsolete source_limit authoring", "remove source_limit; diagnostic audition evidence cannot waive a failing gate"))
                 refs = _segment_evidence_refs(seg)
                 for regime_id in seg.get("analysis_regime_ids", []):
                     regime = regimes.get(str(regime_id), {})

@@ -9,6 +9,12 @@ Audit accessibility as a first-class product quality concern. Stay focused on wh
 
 This is not a roast. Use direct, evidence-backed language without jokes, contempt, or performative harshness.
 
+## Audit Mode And Missing Evidence
+
+Default to a report-only accessibility audit. Do not change components, styles, content, focus behavior, semantics, forms, or platform settings unless the caller requests remediation. When remediation is requested, keep the pre-change assessment distinct from post-change checks and re-grade only from verified current user-path evidence.
+
+Infer product type, supported platforms, users, input methods, and likely assistive-technology paths from the caller's prompt, target, source, artifacts, or rendered surface. Ordinary missing device or assistive-technology evidence is not a stop gate: continue, mark affected applicable categories `Not assessed`, and apply the reference's grade limits. Ask only when the target or main user goal is genuinely indeterminate. If representative user paths cannot be evaluated well enough to judge that goal, report findings and evidence needs as `Not graded` instead of averaging a partial view.
+
 ## Required Audit Workflow
 
 When asked to use Assess Accessibility:
@@ -25,12 +31,6 @@ When asked to use Assess Accessibility:
 
 Do not include test coverage or accessibility tooling gaps as standing categories unless the caller explicitly asks for them. Mention verification limits only where they affect confidence in the audit.
 
-## Audit Mode And Missing Evidence
-
-Default to a report-only accessibility audit. Do not change components, styles, content, focus behavior, semantics, forms, or platform settings unless the caller requests remediation. When remediation is requested, keep the pre-change assessment distinct from post-change checks and re-grade only from verified current user-path evidence.
-
-Infer product type, supported platforms, users, input methods, and likely assistive-technology paths from the caller's prompt, target, source, artifacts, or rendered surface. Ordinary missing device or assistive-technology evidence is not a stop gate: continue, mark affected applicable categories `Not assessed`, and apply the reference's grade limits. Ask only when the target or main user goal is genuinely indeterminate. If representative user paths cannot be evaluated well enough to judge that goal, report findings and evidence needs as `Not graded` instead of averaging a partial view.
-
 ## Report Assembly Rules
 
 Use the template as a skeleton, not as text to copy blindly. Fill every placeholder, delete empty optional sections, and do not leave template instructions or rationale about why a section exists in the final report.
@@ -44,12 +44,6 @@ Use the template as a skeleton, not as text to copy blindly. Fill every placehol
 - `Findings By Category`: populate the score table from the applicable assessed categories in `references/AUDIT-CATEGORIES.md`. Keep that reference file as the source of truth for category names, order, scoring rules, and grade caps.
 - Category scoring: use `N/A` only when a category genuinely does not apply; it neither counts nor caps the grade. Use `Not assessed` when a category applies but was not evaluated, explain the evidence limit in `Assessment Coverage`, and do not include `Not assessed` categories in the score table.
 - Category detail blocks: repeat the generic category block once for each assessed category from `references/AUDIT-CATEGORIES.md`.
-
-## References
-
-- Read `references/RESEARCH-SOURCES.md` before auditing when the target platform, standards, or source list is not already obvious from the current request and local project docs.
-- Read `references/AUDIT-CATEGORIES.md` when planning or running the category pass, especially for UI-heavy projects with multiple surfaces.
-- Keep `SKILL.md` as the execution path; use reference files for expanded source and category details.
 
 ## Research First
 
@@ -65,6 +59,8 @@ Use the most relevant sources for the target:
 - Project-local design-system rules, brand rules, content standards, and component documentation.
 
 In the final report, list the sources actually used. If live research was unavailable, say that clearly and treat standards-sensitive claims as lower confidence.
+
+Read `references/RESEARCH-SOURCES.md` before auditing when the target platform, standards, or source list is not already obvious from the current request and local project docs.
 
 ## Standards Baseline
 
@@ -103,9 +99,9 @@ Proxy evidence is valuable for finding structural defects, but it is not direct 
 
 ## Audit Categories, Prioritization, And Scoring
 
-Use `references/AUDIT-CATEGORIES.md` as Assess Accessibility's source of truth for the category map, priority definitions, score rubric, final score rules, and grade-cap rules. Do not duplicate those definitions in `SKILL.md`; keep this file focused on execution flow, evidence expectations, report structure, boundaries, and when to consult the reference.
+Use `references/AUDIT-CATEGORIES.md` as Assess Accessibility's source of truth for the category map, priority definitions, score rubric, final score rules, and grade-cap rules. Keep `SKILL.md` as the execution path: expanded source and category details belong in the reference files and are not duplicated here.
 
-When running an audit, load that reference before the category pass, then adapt only for target-specific categories that the researched platform or user request clearly requires. Keep `N/A` and `Not assessed` handling aligned with the reference, and summarize skipped or limited categories in the report's `Assessment Coverage` section instead of scattering caveats throughout the report.
+When running an audit, load that reference when planning and before the category pass, especially for UI-heavy projects with multiple surfaces, then adapt only for target-specific categories that the researched platform or user request clearly requires. Keep `N/A` and `Not assessed` handling aligned with the reference, and summarize skipped or limited categories in the report's `Assessment Coverage` section instead of scattering caveats throughout the report.
 
 ## App Or Website Without Source Code
 
@@ -119,11 +115,10 @@ For source-unavailable targets:
 - use keyboard-only walkthroughs for every core workflow that can be reached
 - use screen reader, platform accessibility inspector, or browser accessibility-tree tools when available
 - avoid claiming implementation causes when only rendered behavior is visible
-- record credentials, permissions, geography, feature flags, blocked routes, and authentication limits as evidence limits
+- record credential availability (never credential values), permissions, geography, feature flags, blocked routes, and authentication limits as evidence limits
 - score only observed behavior and reachable states; do not infer hidden screens, account types, or implementation quality
 - make fix directions behavior-level when source is unavailable, such as "expose this control as a button with a programmatic name" rather than naming a component or file
-- cap only for evidence that is actually missing, such as no keyboard walkthrough, no responsive/device pass, no accessibility-tree or assistive-technology pass, or blocked core flows
-- keep `Not assessed` categories out of the score table and list them underneath with a shared reason when the same evidence limit applies
+- cap only for evidence actually missing, per the grade caps in `references/AUDIT-CATEGORIES.md` (missing source alone is not a cap)
 
 Do not treat a missing XML sitemap as an accessibility failure by itself; XML sitemaps primarily support crawlers, not end users. Treat it as an audit evidence limit when it prevents a complete route inventory. Treat missing or weak user-facing discovery as an accessibility issue when users cannot reasonably find important pages, workflows, support paths, policies, or content through navigation, search, breadcrumbs, footer links, an HTML sitemap, or equivalent information architecture.
 

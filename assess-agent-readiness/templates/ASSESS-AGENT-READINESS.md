@@ -25,7 +25,6 @@
 - Sources used and checked/accessed dates:
 - Applicable standards, specs, and conventions:
 - Emerging or speculative conventions:
-- Target agent profile and likely user task:
 
 ## Target Agent Profile
 
@@ -47,7 +46,6 @@
 
 ## Standards And Claims
 
-- Relevant standards or conventions:
 - Official claim status: `No official SEO, AI search, crawler, MCP, OpenAPI, or compliance claim.`
 - Notes:
 

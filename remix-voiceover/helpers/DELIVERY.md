@@ -13,13 +13,13 @@ Use this helper after `rv verify` writes a passing `promotion_manifest.json`. De
 Command:
 
 ```text
-python remix-voiceover/scripts/rv.py deliver --manifest <promotion_manifest.json> --source <source> --output <contract-path>
+<rv> deliver --manifest <promotion_manifest.json> --source <source> --output <contract-path>
 ```
 
 Use `--allow-overwrite` only after overwrite approval:
 
 ```text
-python remix-voiceover/scripts/rv.py deliver --manifest <promotion_manifest.json> --source <source> --output <contract-path> --allow-overwrite
+<rv> deliver --manifest <promotion_manifest.json> --source <source> --output <contract-path> --allow-overwrite
 ```
 
 ## Awaiting Overwrite
@@ -55,7 +55,7 @@ Do not run ad-hoc mux commands to bypass `deliver`. If `deliver` refuses, run th
 Write the caller report from `templates/REMIX-VOICEOVER.md`.
 
 - Use exact values, `NONE`, or `NOT RUN - <reason>`; leave no blank fields.
-- Include the exact machine-checked labels from the template: `Run status:`, `Artifact mode:`, `Source:`, `Output:`, `Candidate sha256:`, `Promotion manifest:`, `Analysis:`, `Render plan:`, `Stop state:`, `Runnable manifest work remains:`, `External blocker:`, `Outcome class:`, `Limitation owner:`, `Limitation evidence:`, `Recommended fix:`, `Informational rows:`, `Bed balance reconciliation:`, `Preferred mic/bed gap dB:`, `Delivered meaningful-bed gap distribution:`, `Gap widening reason:`, `Remaining safe uniform bed lift dB:`, and `Source file preserved:`.
+- Include each machine-checked label from the template exactly once: `Run status:`, `Artifact mode:`, `Source:`, `Output:`, `Candidate sha256:`, `Promotion manifest:`, `Analysis:`, `Render plan:`, `Stop state:`, `Runnable manifest work remains:`, `External blocker:`, `Outcome class:`, `Limitation owner:`, `Limitation evidence:`, `Recommended fix:`, `Informational rows:`, `Bed balance reconciliation:`, `Preferred mic/bed gap dB:`, `Delivered meaningful-bed gap distribution:`, `Gap widening reason:`, `Remaining safe uniform bed lift dB:`, and `Source file preserved:`.
 - Set `Candidate sha256:` to `promotion_manifest.json` `candidate.sha256`.
 - Set `Source:` to the exact `render_manifest.json.source_path` (or `delivery.json.source_path`).
 - Set `Output:` to the exact `delivery.json.output_path`; without a delivery manifest use `NOT RUN - no delivery manifest`.
@@ -64,7 +64,7 @@ Write the caller report from `templates/REMIX-VOICEOVER.md`.
 - Set `Stop state:` to `NOT RUN - generated after report validation`. The validation command hashes the finished report into `stop_state.json`, avoiding a circular self-hash claim.
 - Copy the four outcome fields from `promotion_manifest.json.outcome`. Do not assign failure ownership in prose.
 - Set `Informational rows:` to compact JSON with the row count and sorted unique `failure_class` values from passing promotion rows that carry a `failure_class`, for example `{"count": 2, "failure_classes": ["bed_underused_disclosure", "gap_preference_disclosure"]}`. `validate-stop` checks this summary against the manifest.
-- Set `Bed balance reconciliation:` to the exact sorted JSON `proof` object from the single `bed_yield_necessity` promotion row, or `NONE` only when no bed lane exists. Do not duplicate the label or summarize planner prose; `deliver` requires the proof inventory and `validate-stop` compares this line to verifier-owned evidence.
+- Set `Bed balance reconciliation:` to the exact sorted JSON `proof` object from the single `bed_yield_necessity` promotion row, or `NONE` only when no bed lane exists. Do not summarize planner prose; `deliver` requires the proof inventory and `validate-stop` compares this line to verifier-owned evidence.
 - Copy the four readable bed-balance lines from that same verifier-owned proof: preferred gap, exact common-window distribution, controlling failure, and remaining candidate-safe uniform lift. Use `NONE` or the explicit not-run reason emitted by the proof rules; `validate-stop` cross-checks every value.
 - Set `Runnable manifest work remains:` to `yes - <failure_class>: <next_action>` when a failing row has `action_scope: current-plan`; otherwise use `NONE`.
 - Cite sidecar paths and hashes for material claims.
@@ -77,7 +77,7 @@ Write the caller report from `templates/REMIX-VOICEOVER.md`.
 Stop validation command:
 
 ```text
-python remix-voiceover/scripts/rv.py validate-stop --report <scratch>/REMIX-VOICEOVER-report.md --manifest <promotion_manifest.json> --delivery <delivery.json> --json-out <scratch>/stop_state.json
+<rv> validate-stop --report <scratch>/REMIX-VOICEOVER-report.md --manifest <promotion_manifest.json> --delivery <delivery.json> --json-out <scratch>/stop_state.json
 ```
 
 If there is no delivery because work stopped before delivery, omit `--delivery`. `iteration-incomplete` is valid only for machine-owned `toolkit-limited` or `external-blocked` outcomes with no current-plan action. `blocked-terminal` is valid only for machine-owned `source-terminal` evidence.

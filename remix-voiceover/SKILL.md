@@ -1,11 +1,11 @@
 ---
 name: remix-voiceover
-description: Repair commentary-over-background audio or video, including single-program audio, into a listener-first REMIX-VOICEOVER output using deterministic measurement, macro-regime repair, verifier-derived component gates, source-container preservation, copied video, and untouched source media.
+description: Use when commentary/mic audio over game or background audio, or single-program commentary, needs listener-first level repair into a verified `<source-stem>-REMIX-VOICEOVER` file beside the source, with deterministic measurement, macro-regime repair, verifier gates, the source container kept, video copied, and the source untouched.
 ---
 
 # Remix Voiceover
 
-Skill version: `2026-07-13.01`
+Skill version: `2026-12-23.01`
 
 Use this when a recording has commentary/mic audio and needs a repaired voiceover-style result. With one audio lane, repair that program without inventing a background component. With separate commentary and background/system lanes, align each component's sustained capture-level sections, place the background beneath the repaired commentary, and deliver `<source-stem>-REMIX-VOICEOVER.<source-extension>` beside the source.
 
@@ -39,7 +39,7 @@ For multiple independent sources, give each source its own scratch transaction a
 
 ## Load Guidance When Needed
 
-- Before classifying feedback or confirming roles, regimes, or a caller-driven adjustment: `helpers/JUDGMENT.md`.
+- Before confirming roles, regimes, or a caller-driven adjustment: `helpers/JUDGMENT.md`.
 - After a plan or promotion failure: read only the matching class in `helpers/REPAIR-PLAYBOOK.md`.
 - When interpreting a machine outcome or stop permission: `helpers/OUTCOMES.md`.
 - After promotion passes: `helpers/DELIVERY.md`.
@@ -50,11 +50,12 @@ For multiple independent sources, give each source its own scratch transaction a
 
 Classify the run before `plan-init` or any rails adjustment:
 
-- Use `listener-feedback-rerun` when the caller references an earlier attempt, asks to try again, or describes listening symptoms. Express caller calibration through one bounded, evidence-backed `rails_adjustment` and its corresponding validated plan fields across all recoverable regimes.
+- Use `listener-feedback-rerun` when the caller references an earlier attempt, asks to try again, or describes listening symptoms such as mic too quiet or background too close. Express caller calibration through one bounded, evidence-backed `rails_adjustment` and its corresponding validated plan fields across all recoverable regimes, and prove its direction of change with `verify`.
 - Use `fresh-repair` when no earlier attempt or listening symptom is part of the request.
 - Caller timestamps identify examples of a failure class, never the repair scope. Do not spot-fix them.
 - "Make the commentary more present" must raise its measured target when safely possible; lowering only the bed does not satisfy that request.
 - If a retry is implied but its concrete feedback is inaccessible, ask one clarifying question before rendering.
+- Record the classification in the report's `Feedback mode decision`.
 
 ## Vocabulary
 
@@ -64,7 +65,7 @@ Classify the run before `plan-init` or any rails adjustment:
 
 ## Workflow
 
-Use one scratch directory under the system temp per run. `<rv>` means `python <skill-dir>/scripts/rv.py`.
+Create one `remix-voiceover`-prefixed scratch directory per source under Python's temp directory (`tempfile.gettempdir()`, which honours `TMPDIR`), and keep `TMPDIR` the same for the whole run. `<rv>` means `python <skill-dir>/scripts/rv.py`.
 
 ### 1. Probe And Analyze
 
@@ -145,7 +146,7 @@ After delivery succeeds and `validate-stop` passes:
 <rv> cleanup --scratch <scratch> --delivery <delivery.json> --stop-state <scratch>/stop_state.json
 ```
 
-The guarded command verifies that the transaction is under system temp, the final output exists outside scratch and matches the delivery hash, the report/promotion/delivery/stop chain is intact, and the tree contains no links or junctions before deleting it. Verify `<scratch>` no longer exists. A success response is forbidden until cleanup reports `status=cleaned`. Do not run it for scratch-only, awaiting-overwrite, failed, or blocked outcomes.
+The guarded command verifies that the transaction is under system temp and its name starts with `remix-voiceover`, the final output exists outside scratch and matches the delivery hash, the report/promotion/delivery/stop chain is intact, and the tree contains no links or junctions before deleting it. Verify `<scratch>` no longer exists. A success response is forbidden until cleanup reports `status=cleaned`. Do not run it for scratch-only, awaiting-overwrite, failed, or blocked outcomes.
 
 ## Stop Rules
 

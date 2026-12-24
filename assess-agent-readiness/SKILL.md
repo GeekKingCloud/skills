@@ -13,6 +13,18 @@ The default target is not a generic search crawler. Browser-mediated agents matt
 
 This is not an SEO guarantee, AI search certification, crawler compliance claim, MCP certification, OpenAPI certification, or ranking prediction. Use direct, evidence-backed language and distinguish accepted standards from emerging conventions.
 
+## Audit Mode And Missing Evidence
+
+Default to a report-only audit. Do not change agent instructions, crawl configuration, docs, schemas, APIs, tools, auth, or handoff behavior unless the caller requests remediation. When remediation is requested, keep the pre-change assessment distinct from post-change verification and re-grade only from verified current evidence.
+
+Do not:
+
+- recommend bypassing auth, rate limits, robots policy, or terms of service
+- invent API/tool support without evidence
+- make sample API/tool calls unless credentials and permission are both available, in any evidence mode (credentials alone are not permission)
+
+Infer system type, agent profile, user task, and likely access boundaries from the caller's prompt, target, source, docs, or live surface. Ordinary missing evidence is not a stop gate: continue, mark affected applicable categories `Not assessed`, and apply the reference's grade limits. Ask only when the target or main agent goal is genuinely indeterminate. If the available evidence cannot support a meaningful judgment of that goal, report findings and evidence needs as `Not graded` instead of averaging a partial view.
+
 ## Relationship To Assess SEO
 
 Assess Agent Readiness and Assess SEO overlap on technical discovery, but they answer different questions.
@@ -25,7 +37,7 @@ Use Assess SEO as an optional adjunct only when the caller asks for classic SEO 
 Blocking behavior:
 
 - Do not let `llms.txt` or other AI-oriented files compensate for broken conventional crawl foundations. Missing or broken `robots.txt`, sitemap discovery, indexability, canonicalization, redirects, structured data, or crawlable content can be an Assess Agent Readiness finding when it impairs agentic discovery, and it should be handed to Assess SEO when classic SEO impact is in scope.
-- Do not expand Assess Agent Readiness into keyword research, SERP strategy, backlink review, local profile optimization, CTR-focused snippets, traffic forecasting, or ranking predictions. Recommend Assess SEO for those paths.
+- Do not expand Assess Agent Readiness into keyword research, SERP strategy, backlink review, local profile optimization, CTR-focused snippets, traffic forecasting, or ranking predictions unless the caller explicitly asks for a lightweight note and you clearly recommend Assess SEO for the full pass. Recommend Assess SEO for those paths.
 - Do not fail or lower an Assess Agent Readiness audit solely because Assess SEO was skipped or unavailable.
 
 If classic SEO readiness or human organic-search performance is materially relevant to the user's agent-readiness question, add a short note recommending Assess SEO as a separate audit. If Assess SEO actually runs or directly affects an agent-readiness finding, report that evidence and its impact. Otherwise, do not mention Assess SEO in the final report.
@@ -47,12 +59,6 @@ When asked to use Assess Agent Readiness:
 
 Mention verification limits only where they affect confidence, scoring, or grade caps.
 
-## Audit Mode And Missing Evidence
-
-Default to a report-only audit. Do not change agent instructions, crawl configuration, docs, schemas, APIs, tools, auth, or handoff behavior unless the caller requests remediation. When remediation is requested, keep the pre-change assessment distinct from post-change verification and re-grade only from verified current evidence.
-
-Infer system type, agent profile, user task, and likely access boundaries from the caller's prompt, target, source, docs, or live surface. Ordinary missing evidence is not a stop gate: continue, mark affected applicable categories `Not assessed`, and apply the reference's grade limits. Ask only when the target or main agent goal is genuinely indeterminate. If the available evidence cannot support a meaningful judgment of that goal, report findings and evidence needs as `Not graded` instead of averaging a partial view.
-
 ## Report Assembly Rules
 
 Use the template as a skeleton, not as text to copy blindly. Fill every placeholder, delete empty optional sections, and do not leave template instructions or rationale about why a section exists in the final report.
@@ -65,12 +71,6 @@ Use the template as a skeleton, not as text to copy blindly. Fill every placehol
 - `Findings By Category`: populate the score table from the applicable assessed categories in `references/AUDIT-CATEGORIES.md`. Keep that reference file as the source of truth for category names, order, scoring rules, and grade caps.
 - Category scoring: use `N/A` only when a category genuinely does not apply; it neither counts nor caps the grade. Use `Not assessed` when a category applies but was not evaluated, explain the evidence limit in `Assessment Coverage`, and do not include `Not assessed` categories in the score table.
 - Category detail blocks: repeat the generic category block once for each assessed category from `references/AUDIT-CATEGORIES.md`.
-
-## References
-
-- Read `references/RESEARCH-SOURCES.md` before auditing when the target platform, standards, or source list is not already obvious from the request and local project docs.
-- Read `references/AUDIT-CATEGORIES.md` when planning or running the category pass.
-- Keep `SKILL.md` as the execution path; use reference files for expanded source and category details.
 
 ## Research First
 
@@ -89,6 +89,8 @@ Use the most relevant sources for the target:
 - Project-local docs, SDKs, changelogs, examples, status pages, support docs, and policy pages.
 
 In the final report, list the sources actually used. If live research was unavailable, say that clearly and treat standards-sensitive claims as lower confidence.
+
+Read `references/RESEARCH-SOURCES.md` before auditing when the target platform, standards, or source list is not already obvious from the request and local project docs.
 
 ## Evidence Modes
 
@@ -121,9 +123,9 @@ Treat `llms.txt` as an optional emerging convention. Do not fail a system solely
 
 ## Audit Categories, Prioritization, And Scoring
 
-Use `references/AUDIT-CATEGORIES.md` as Assess Agent Readiness's source of truth for the category map, priority definitions, score rubric, final score rules, and grade-cap rules. Do not duplicate those definitions in `SKILL.md`; keep this file focused on execution flow, evidence expectations, report structure, boundaries, and when to consult the reference.
+Use `references/AUDIT-CATEGORIES.md` as Assess Agent Readiness's source of truth for the category map, priority definitions, score rubric, final score rules, and grade-cap rules. Keep `SKILL.md` as the execution path: expanded source and category details belong in the reference files and are not duplicated here.
 
-When running an audit, load that reference before the category pass, then adapt only for target-specific categories that the researched platform or user request clearly requires. Keep `N/A` and `Not assessed` handling aligned with the reference, and summarize skipped or limited categories in the report's `Assessment Coverage` section instead of scattering caveats throughout the report.
+When running an audit, load that reference when planning and before the category pass, then adapt only for target-specific categories that the researched platform or user request clearly requires. Keep `N/A` and `Not assessed` handling aligned with the reference, and summarize skipped or limited categories in the report's `Assessment Coverage` section instead of scattering caveats throughout the report.
 
 ## Live Or Black-Box Targets
 
@@ -133,9 +135,9 @@ For live-only targets:
 
 - discover public routes through navigation, footer links, sitemap files, robots hints, indexed search results, docs indexes, `llms.txt`, and in-page links
 - inspect response codes, headers, metadata, structured data, canonical URLs, rendered text, docs indexes, and public API/tool descriptions
-- test sample API/tool calls only when credentials and permission are available
+- test sample API/tool calls only under the permission rule in Audit Mode And Missing Evidence
 - avoid claiming implementation causes when only external behavior is visible
-- record credentials, geography, feature flags, rate limits, robots policy, blocked routes, and authentication limits as evidence limits
+- record credential availability (never credential values), geography, feature flags, rate limits, robots policy, blocked routes, and authentication limits as evidence limits
 - score only observed behavior and reachable states
 
 ## Boundaries
@@ -145,11 +147,8 @@ Do not:
 - claim official agent-readiness certification
 - claim guaranteed ranking, citation, retrieval, or crawler behavior
 - treat `llms.txt` as required by Google or any other system without source-specific evidence
-- treat `llms.txt` or AI-oriented files as replacements for `robots.txt`, sitemaps, crawlable HTML, canonicals, redirects, or structured data
-- perform keyword research, backlink review, local SEO/profile optimization, SERP strategy, or ranking/traffic forecasts inside Assess Agent Readiness unless the caller explicitly asks for a lightweight note and you clearly recommend Assess SEO for the full pass
+- expand into classic SEO work inside Assess Agent Readiness (see Relationship To Assess SEO)
 - confuse human accessibility with the Assess Agent Readiness scope
-- invent API/tool support without evidence
-- recommend bypassing auth, rate limits, robots policy, or terms of service
 - bury safety and consent risks under discovery or SEO language
 
 Do:
@@ -159,7 +158,6 @@ Do:
 - connect findings to realistic agent tasks and user outcomes
 - prefer primary sources and current documentation
 - give a practical first-fix sequence
-- recommend Assess SEO when classic SEO readiness or human organic-search performance is materially in scope
 - recommend live API/tool/browser checks when source evidence is insufficient
 
 ## Orchestrator Use

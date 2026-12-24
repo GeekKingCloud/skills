@@ -58,7 +58,7 @@
 
 ## Communication Strengths To Preserve
 
-- **Evidence:** [E1, E2, or omit this item if no reviewed evidence supports it]
+- **Evidence:** [E1, E2]
   **Observed habit:** [Concrete user communication behavior]
   **Agent response effect:** [How this improves coding-agent behavior, speed, risk control, or verification]
   **Why it works:** [The collaboration mechanism]
@@ -67,7 +67,7 @@
 
 ## Communication Friction And Repair Habits
 
-- **Evidence:** [E1, E2, or omit this item if no reviewed evidence supports it]
+- **Evidence:** [E1, E2]
   **Observed pattern:** [Concrete communication pattern]
   **What tends to go wrong:** [Agent/user collaboration failure]
   **Impact:** [Rework, wrong assumptions, slowdowns, token waste, weak verification, or trust loss]
@@ -166,21 +166,14 @@
 
 ## Reusable Prompt And Correction Patterns
 
-Include only prompt patterns that directly answer an evidence-supported friction or strength. Do not include generic prompt advice just because it is usually useful.
-
-History access for Coach:
+History access and evidence sufficiency for Coach:
 ```text
-Use the `coach` skill for a deep cross-task communication review. You may inspect [allowed histories, summaries, handoffs, repo docs, tickets]. Do not generalize from the current conversation alone. Separate available corpus, sample depth, evidence fidelity, and confidence per finding.
+Use the `coach` skill for a deep cross-task communication review. You may inspect [allowed histories, summaries, handoffs, repo docs, tickets]. Do not generalize from the current conversation alone. If there is not enough cross-task history, say so and list what inputs would unlock the review. Separate available corpus, sample depth, evidence fidelity, and confidence per finding.
 ```
 
 Repo or scope boundary:
 ```text
 [Target repo/folder]. Stay within [boundary]. Do not widen into [excluded scope] unless you ask first.
-```
-
-Evidence sufficiency:
-```text
-Use the `coach` skill for a deep cross-session communication review. If there is not enough cross-task history to produce evidence-bound communication feedback, say that and list what inputs would unlock the review.
 ```
 
 Stop, audit, or continue correction:
