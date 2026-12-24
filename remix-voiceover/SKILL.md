@@ -109,7 +109,7 @@ Keep `plan_validation.json` beside the plan. Validation failures are repair inst
 <rv> render --source <source> --plan <scratch>/render_plan.json --outdir <scratch>/candidates/c1 --manifest-out <scratch>/candidates/c1/render_manifest.json
 ```
 
-Rendering needs FFmpeg 7.0 or newer (it loads the filter graph with `-/filter_complex`). The toolkit renders direct-source mic and bed components separately and sums them without normalization. Declared peak control is mic-only; the bed and final mix are never limited. Do not replace this path with a custom renderer.
+Rendering needs FFmpeg 7.0 or newer (it loads the filter graph with `-/filter_complex`); `probe` refuses an older release up front. The toolkit renders direct-source mic and bed components separately and sums them without normalization. Declared peak control is mic-only; the bed and final mix are never limited. Do not replace this path with a custom renderer.
 
 ### 5. Verify And Iterate
 

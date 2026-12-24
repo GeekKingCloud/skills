@@ -46,10 +46,34 @@ def ffprobe_json(media: str | Path, repair_commands: list[str]) -> dict[str, Any
     return data
 
 
+FFMPEG_MIN_RELEASE = (7, 0)
+
+
+def ffmpeg_release(version_line: str) -> tuple[int, int] | None:
+    """Major/minor from an `ffmpeg -version` first line; None for git or unknown builds."""
+    match = re.match(r"ffmpeg version n?(\d+)\.(\d+)", version_line)
+    return (int(match.group(1)), int(match.group(2))) if match else None
+
+
 def ffmpeg_version(repair_commands: list[str]) -> str:
+    """Return the ffmpeg version line, refusing releases older than FFMPEG_MIN_RELEASE.
+
+    Rendering loads its filter graph with `-/filter_complex`, which older FFmpeg
+    rejects; checking at probe stops the run before analyze and plan work.
+    """
     require_tool("ffmpeg", repair_commands)
     proc = run_command(["ffmpeg", "-version"], repair_commands, timeout=30)
-    return proc.stdout.splitlines()[0] if proc.stdout else "unknown"
+    line = proc.stdout.splitlines()[0] if proc.stdout else "unknown"
+    release = ffmpeg_release(line)
+    if release is not None and release < FFMPEG_MIN_RELEASE:
+        minimum = ".".join(str(part) for part in FFMPEG_MIN_RELEASE)
+        raise RvError(
+            f"FFmpeg {minimum} or newer is required (found {release[0]}.{release[1]}: {line!r}); "
+            "rendering uses -/filter_complex, which older FFmpeg rejects. "
+            "Install a newer FFmpeg on PATH, then rerun probe.",
+            repair_commands,
+        )
+    return line
 
 
 def ffprobe_version(repair_commands: list[str]) -> str:

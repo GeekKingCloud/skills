@@ -13,6 +13,7 @@ def probe_command(args: argparse.Namespace) -> int:
     json_out = Path(args.json_out)
     repair = repair_probe(media, json_out)
     refuse_output_alias(json_out, [media], repair, label="probe JSON output")
+    ffmpeg = ffmpeg_version(repair)
     probe = ffprobe_json(media, repair)
     streams = _streams(probe)
     audio_streams = [row for row in streams if row["codec_type"] == "audio"]
@@ -40,7 +41,7 @@ def probe_command(args: argparse.Namespace) -> int:
             "per_speaker_repair": "out of scope",
         },
         "tool_versions": {
-            "ffmpeg": ffmpeg_version(repair),
+            "ffmpeg": ffmpeg,
             "ffprobe": ffprobe_version(repair),
         },
     }
