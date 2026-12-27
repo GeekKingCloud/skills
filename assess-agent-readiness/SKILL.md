@@ -32,15 +32,15 @@ Assess Agent Readiness and Assess SEO overlap on technical discovery, but they a
 - Assess Agent Readiness asks whether solution or coding agents can discover, understand, retrieve from, act on, and verify a system for a user.
 - Assess SEO asks whether a public web surface is ready to earn organic search visibility for human searchers.
 
-Use Assess SEO as an optional adjunct only when the caller asks for classic SEO readiness, search growth, human organic traffic, keyword coverage, SERP competitiveness, title/meta optimization, local SEO, content strategy, backlinks, rankings, or traffic opportunity. For targets that are not public-search-facing, or when the caller only wants agent-readiness, omit Assess SEO from the report entirely.
+Use Assess SEO as an optional adjunct only when the caller asks for classic SEO readiness, search growth, human organic traffic, keyword coverage, SERP competitiveness, title/meta optimization, local SEO, content strategy, backlinks, rankings, or traffic opportunity.
 
 Blocking behavior:
 
 - Do not let `llms.txt` or other AI-oriented files compensate for broken conventional crawl foundations. Missing or broken `robots.txt`, sitemap discovery, indexability, canonicalization, redirects, structured data, or crawlable content can be an Assess Agent Readiness finding when it impairs agentic discovery, and it should be handed to Assess SEO when classic SEO impact is in scope.
-- Do not expand Assess Agent Readiness into keyword research, SERP strategy, backlink review, local profile optimization, CTR-focused snippets, traffic forecasting, or ranking predictions unless the caller explicitly asks for a lightweight note and you clearly recommend Assess SEO for the full pass. Recommend Assess SEO for those paths.
+- Do not expand Assess Agent Readiness into keyword research, SERP strategy, backlink review, local profile optimization, CTR-focused snippets, traffic forecasting, or ranking predictions; give at most the lightweight note the caller asks for and recommend Assess SEO for the full pass.
 - Do not fail or lower an Assess Agent Readiness audit solely because Assess SEO was skipped or unavailable.
 
-If classic SEO readiness or human organic-search performance is materially relevant to the user's agent-readiness question, add a short note recommending Assess SEO as a separate audit. If Assess SEO actually runs or directly affects an agent-readiness finding, report that evidence and its impact. Otherwise, do not mention Assess SEO in the final report.
+If classic SEO readiness or human organic-search performance is materially relevant to the user's agent-readiness question (a public-search-facing target), add a short note recommending Assess SEO as a separate audit, even when the caller asked only for agent-readiness. If Assess SEO actually runs or directly affects an agent-readiness finding, report that evidence and its impact. Otherwise, do not mention Assess SEO in the final report.
 
 ## Required Audit Workflow
 
