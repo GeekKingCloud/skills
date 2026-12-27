@@ -1,6 +1,6 @@
 # Delivery Rules
 
-Use this helper after `rv verify` writes a passing `promotion_manifest.json`. Delivery is part of proof, not a file-copy afterthought.
+Deliver only after `rv verify` writes a passing `promotion_manifest.json`; the report and `validate-stop` rules here also cover any stop with a promotion manifest. Delivery is part of proof, not a file-copy afterthought.
 
 ## Contract Path
 

@@ -8,7 +8,6 @@ Classify the request per `SKILL.md` Feedback Mode before `plan-init` or any rail
 
 Pipeline record:
 
-- Record the classification in the report's `Feedback mode decision`.
 - When feedback changes targets, record `rails.rails_adjustment` in `render_plan.json` with `analysis_evidence_paths`.
 - `verify` carries rail adjustments into `promotion_manifest.json` under `overrides_and_adjustments`.
 - `validate-stop` requires a `Rails adjustments:` headline when an adjustment exists.

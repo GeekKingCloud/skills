@@ -1,6 +1,6 @@
 # Repair Playbook
 
-Use this after `rv plan-validate` or `rv verify` emits rows. Group by exact `failure_class`; when a matching heading exists, use it to understand the controlling cause. The row's machine-emitted `next_action` is authoritative for every class, including classes not expanded here. If the same class survives two candidates, switch mechanism instead of retuning the same surface.
+Use this after `rv plan-validate` or `rv verify` emits rows. Group by exact `failure_class`; when a matching heading exists, use it to understand the controlling cause. The row's machine-emitted `next_action` is authoritative for every class, including classes not expanded here.
 
 ## Plan And Lineage
 
@@ -190,7 +190,7 @@ Meaningful bed masks the commentary for too much time or in too long a contiguou
 
 ### `bed_yield_not_minimal` / `missing_bed_yield_reconciliation`
 
-Deep deliberate bed attenuation has not proven that the final macro plan is the loudest uniformly safe result. Rerun `plan-init` to generate schema 3 and its post-macro global recovery. If verification still names recoverable lift, increase every measured stitchable bed segment by exactly that uniform candidate-safe amount, keep relative macro corrections unchanged, update `targets.bed_yield_reconciliation`, then rerun plan validation, render, and verify. Held or unmeasured sections remain unchanged. Do not clear this with schema downgrade, `judgment`, `bed_yield_reason`, recommendation prose, or an upper-gap waiver.
+Deep deliberate bed attenuation has not proven that the final macro plan is the loudest uniformly safe result. Rerun `plan-init` to generate schema 3 and its post-macro global recovery. If verification still names recoverable lift, increase every measured stitchable bed segment by exactly that uniform candidate-safe amount, keep relative macro corrections unchanged, update `targets.bed_yield_reconciliation`, then rerun plan validation, render, and verify. Held or unmeasured sections remain unchanged. Do not clear this with schema downgrade, `judgment`, recommendation prose, or an upper-gap waiver.
 
 ### `bed_gain_exceeds_safe_ceiling` / `bed_yield_recovery_mismatch`
 
