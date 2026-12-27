@@ -159,4 +159,4 @@ Do:
 
 ## Orchestrator Use
 
-Other workflow skills may use Assess SEO as an optional adjunct gate when a target has a public organic-search surface. Report evidence mode, score, grade cap, blockers, and skipped or not-assessed categories clearly enough for the parent workflow to decide whether SEO-readiness issues block release readiness. Include Assess Agent Readiness status only when it is materially relevant, actually run, or directly affects an SEO finding. Assess SEO does not depend on those orchestrator skills; it remains a standalone SEO-readiness audit skill.
+Other workflow skills may use Assess SEO as an optional adjunct gate when a target has a public organic-search surface. Report evidence mode, score, grade cap, blockers, and skipped or not-assessed categories clearly enough for the parent workflow to decide whether SEO-readiness issues block release readiness. Assess SEO does not depend on those orchestrator skills; it remains a standalone SEO-readiness audit skill.
