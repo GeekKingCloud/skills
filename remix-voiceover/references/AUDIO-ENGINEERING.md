@@ -10,7 +10,7 @@ Use this reference when choosing targets, deciding whether gain is clean, interp
 
 Primary references:
 
-- AES TD1008, *Recommendations for Loudness of Internet Audio Streaming and On-demand Distribution*: https://aes.org/wp-content/uploads/2024/01/20210924_TD1008_v3.13.pdf
+- AES TD1008, *Recommendations for Loudness of Internet Audio Streaming and On-demand Distribution*: https://aes.org/wp-content/uploads/2026/10/20210924_TD1008_v3.13.pdf
 - ATSC A/85, *Techniques for Establishing and Maintaining Audio Loudness*: https://www.atsc.org/wp-content/uploads/2025/06/A85-2013-with-Corrigendum-No-1.pdf
 - EBU R 128 loudness guidance: https://tech.ebu.ch/loudness
 

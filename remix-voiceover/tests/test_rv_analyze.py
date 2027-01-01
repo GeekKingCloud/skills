@@ -126,7 +126,7 @@ def test_absent_intro_curve_shape_is_preserved_without_importing_later_bed() -> 
 
 def _workdir(name: str) -> Path:
     if "RV_TEST_TMPDIR" not in os.environ:
-        raise AssertionError("RV_TEST_TMPDIR must be set for rv tests")
+        raise AssertionError('RV_TEST_TMPDIR must name a directory under the system temp (cleanup tests need it), e.g. RV_TEST_TMPDIR="$(mktemp -d)" python -m pytest remix-voiceover/tests')
     base = Path(os.environ["RV_TEST_TMPDIR"]).resolve()
     base.mkdir(parents=True, exist_ok=True)
     target = base / f"rv-{name}-{uuid.uuid4().hex}"

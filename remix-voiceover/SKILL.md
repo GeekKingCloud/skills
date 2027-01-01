@@ -5,7 +5,7 @@ description: Use when commentary/mic audio over game or background audio, or sin
 
 # Remix Voiceover
 
-Skill version: `2026-12-23.02`
+Skill version: `2026-12-27.01`
 
 Use this when a recording has commentary/mic audio and needs a repaired voiceover-style result. With one audio lane, repair that program without inventing a background component. With separate commentary and background/system lanes, align each component's sustained capture-level sections, place the background beneath the repaired commentary, and deliver `<source-stem>-REMIX-VOICEOVER.<source-extension>` beside the source.
 
@@ -33,7 +33,7 @@ A delivered success is not complete until `rv cleanup` deletes its scratch trans
 - `blocked-terminal`: machine-produced `source-terminal` evidence proves no supported repair remains.
 - `delivered-final`: the caller explicitly finalizes an output after listening.
 
-Artifact modes are `scratch-candidate`, `caller-test-mux`, and `final-deliverable`. A passing candidate awaiting overwrite approval remains successfully `caller-test-ready`; do not invent another filename. Any failing row with a `current-plan` action means continue the repair loop.
+Artifact mode follows the run state: `caller-test-mux` once delivered; `scratch-candidate` while awaiting overwrite approval and for `iteration-incomplete` or `blocked-terminal`; `final-deliverable` only for `delivered-final`. A passing candidate awaiting overwrite approval remains successfully `caller-test-ready`; do not invent another filename.
 
 For multiple independent sources, give each source its own scratch transaction and outcome. A pre-manifest error or unsupported case blocks only that source; continue the others unless one shared failure makes every remaining source unsafe or the caller explicitly requested fail-fast behavior.
 
@@ -42,7 +42,7 @@ For multiple independent sources, give each source its own scratch transaction a
 - Before confirming roles, regimes, or a caller-driven adjustment: `helpers/JUDGMENT.md`.
 - After a plan or promotion failure: read only the matching class in `helpers/REPAIR-PLAYBOOK.md`.
 - When interpreting a machine outcome or stop permission: `helpers/OUTCOMES.md`.
-- After promotion passes: `helpers/DELIVERY.md`.
+- After promotion passes, and before the report and `validate-stop` of any stop with a promotion manifest: `helpers/DELIVERY.md`.
 - Only when debugging render, peak-control, lineage, or verifier mechanics: `helpers/TOOLKIT-CONTRACT.md`.
 - Only when a target or quality-limit decision needs engineering rationale: `references/AUDIO-ENGINEERING.md`.
 

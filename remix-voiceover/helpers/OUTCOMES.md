@@ -57,12 +57,10 @@ Reserved today: pre-verifier external failures are reported as workflow errors, 
 Every failing promotion-manifest row identifies one action scope (plan-validation rows instead carry an exact `next_action`):
 
 - `current-plan`: repair the current analysis, plan, candidate, or report; blocks stopping.
-- `toolkit-change`: implementation or contract change outside the current media run.
-- `caller-action`: overwrite approval, missing role decision, or other explicit caller choice.
-- `external`: missing tool, source, permission, or resource.
+- `toolkit-change`: implementation or contract change outside the current media run. Today only `true_peak_unmeasured` (an ffmpeg build without true-peak output) carries it, so it yields `toolkit-limited`, not `external-blocked`.
+- `caller-action` (reserved, not emitted): missing role decision or other explicit caller choice. Overwrite approval is a delivery state (`helpers/DELIVERY.md`), not a row.
+- `external` (reserved, not emitted): missing tool, source, permission, or resource.
 - `none`: no runnable work remains.
-
-Today `true_peak_unmeasured` (an ffmpeg build without true-peak output) is the only `toolkit-change` row, so it yields `toolkit-limited`, not `external-blocked`. `external`, `caller-action`, and `source_terminal` rows are reserved and not emitted.
 
 ## Final report rule
 

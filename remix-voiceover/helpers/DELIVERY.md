@@ -1,6 +1,6 @@
 # Delivery Rules
 
-Use this helper after `rv verify` writes a passing `promotion_manifest.json`. Delivery is part of proof, not a file-copy afterthought.
+Deliver only after `rv verify` writes a passing `promotion_manifest.json`; the report and `validate-stop` rules here also cover any stop with a promotion manifest. Delivery is part of proof, not a file-copy afterthought.
 
 ## Contract Path
 
@@ -10,16 +10,10 @@ Use this helper after `rv verify` writes a passing `promotion_manifest.json`. De
 - Quote caller-supplied paths literally in the report.
 - Never overwrite or modify the source recording.
 
-Command:
+Command (add `--allow-overwrite` only after the caller approves replacing that output):
 
 ```text
 <rv> deliver --manifest <promotion_manifest.json> --source <source> --output <contract-path>
-```
-
-Use `--allow-overwrite` only after overwrite approval:
-
-```text
-<rv> deliver --manifest <promotion_manifest.json> --source <source> --output <contract-path> --allow-overwrite
 ```
 
 ## Awaiting Overwrite
@@ -86,6 +80,6 @@ If there is no delivery because work stopped before delivery, omit `--delivery`.
 
 - Keep `probe.json`, `analysis.json`, `render_plan.json`, sibling `plan_validation.json`, `render_manifest.json`, `promotion_manifest.json`, `delivery.json`, `stop_state.json`, and promoted candidates until the transaction reaches a terminal state.
 - After successful delivery and passing stop validation, run guarded `rv cleanup` and verify the transaction root is absent before responding. Only delete the private transaction created for this source. If ownership is unclear or the caller forbids deletion, stop and report the cleanup blocker.
-- Retain proof and candidates for awaiting-overwrite, scratch-only, failed, or blocked outcomes unless the caller explicitly requests cleanup.
+- Retain proof and candidates for awaiting-overwrite, scratch-only, failed, or blocked outcomes unless the caller explicitly requests cleanup. `rv cleanup` refuses those states, so on that request remove only this source's own `remix-voiceover`-prefixed scratch root under system temp, after confirming its path, and report what was removed; if ownership is unclear, stop and report as above.
 - After an interrupted render, report cleanup and partial-candidate disposition.
 - Treat a partial candidate without manifest lineage as failure evidence, not the strongest candidate.
